@@ -1,0 +1,151 @@
+VirARG-Risk Non-Commercial Software License
+Version 1.0
+
+Copyright (c) 2026 Xu Wei (许伟)
+Institute of Environment and Plant Protection,
+Chinese Academy of Tropical Agricultural Sciences
+中国热带农业科学院环境与植物保护研究所
+
+All rights reserved.
+
+1. Scope
+
+This License applies only to the original VirARG-Risk software source code,
+scripts, and accompanying documentation that are owned by the copyright
+holder identified above (collectively, the "Software").
+
+This License does not apply to, and does not grant any rights in, third-party
+software, reference databases, sequence data, annotation data, database
+indexes, or other external resources used by, distributed with, or described
+in connection with the Software. Such materials remain subject to their own
+licenses, copyright notices, and terms of use. See the relevant third-party
+notices and database documentation for further information.
+
+2. Grant of Non-Commercial Permission
+
+Subject to the terms of this License, the copyright holder grants you a
+worldwide, non-exclusive, royalty-free, non-transferable permission to use,
+reproduce, modify, and distribute the Software solely for non-commercial
+purposes.
+
+Permitted non-commercial purposes include:
+
+- Academic and scientific research.
+- Education and teaching.
+- Personal learning and non-commercial use.
+- Non-commercial research collaboration and academic exchange.
+- Modification and redistribution for non-commercial purposes in accordance
+  with Section 4.
+
+3. Non-Commercial Use and Commercial Restrictions
+
+"Non-commercial use" means use that is not primarily intended for or directed
+toward commercial advantage or monetary compensation.
+
+Use of the Software in academic research supported by public or institutional
+research funding does not, by itself, constitute commercial use, provided
+that the Software is not being commercially exploited.
+
+Commercial use is not permitted without prior written authorization from the
+copyright holder. Commercial use includes, but is not limited to:
+
+- Selling, sublicensing, or otherwise commercially exploiting the Software.
+- Incorporating the Software into a commercial product or service.
+- Using the Software to provide a paid service or service for commercial
+  advantage.
+- Distributing the Software or a modified version for commercial purposes.
+- Using the Software in activities primarily intended to generate commercial
+  revenue or monetary compensation.
+
+Individuals or organizations seeking commercial use must obtain separate
+written permission from the copyright holder before such use.
+
+4. Redistribution and Modification
+
+You may modify and redistribute the Software for non-commercial purposes,
+provided that you:
+
+- Retain all copyright notices and this License.
+- Include a complete copy of this License with every redistribution.
+- Clearly identify files that you have modified.
+- Do not misrepresent the original authorship or imply endorsement by the
+  copyright holder.
+- Ensure that the redistribution and any modified version remain subject to
+  the non-commercial restrictions in this License.
+
+Redistribution does not grant recipients any right to use the Software for
+commercial purposes.
+
+5. Attribution and Academic Citation
+
+When publishing research or other academic work that uses the Software, users
+are requested to acknowledge VirARG-Risk and cite the project where
+appropriate.
+
+The official project repository is:
+
+https://github.com/xwhld/VirARG-Risk
+
+A formal citation record may be added to the repository when available.
+
+6. Third-Party Components and Data
+
+The Software may call, interoperate with, or be distributed alongside
+third-party software and may use third-party reference databases or data
+resources.
+
+Those third-party components and resources are not licensed under this
+License. No permission to download, access, use, modify, or redistribute
+third-party software or data is granted by this License.
+
+You are responsible for reviewing and complying with the applicable license,
+copyright, attribution, access, and use requirements for each third-party
+component or data resource. In particular, database contents and database
+indexes must be handled according to the terms of their respective providers.
+The presence of a third-party resource in a VirARG-Risk workflow or repository
+does not change its original license or terms.
+
+7. Intellectual Property
+
+The copyright holder retains ownership of the original Software covered by
+this License. This License does not transfer ownership of the Software.
+
+No rights are granted to use the VirARG-Risk name, logos, or other project
+marks for endorsement or promotional purposes, except to identify the
+Software and its source.
+
+8. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+The copyright holder does not warrant that the Software will be error-free,
+uninterrupted, secure, or suitable for any particular research or application
+purpose. You are responsible for independently evaluating and validating
+results generated by the Software.
+
+9. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL
+NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+10. Termination
+
+The permissions granted under this License automatically terminate if you
+fail to comply with its terms. Upon termination, you must cease the use and
+distribution of the Software unless and until the copyright holder expressly
+authorizes otherwise in writing.
+
+11. Contact and Commercial Licensing
+
+For questions about this License or requests for commercial authorization,
+please contact the copyright holder through the official project repository:
+
+https://github.com/xwhld/VirARG-Risk
+
+---
+
+VirARG-Risk Non-Commercial Software License, Version 1.0
