@@ -1,0 +1,29 @@
+name: VirARG-Risk
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  # Python environment
+  - python=3.12
+  - pip
+  - setuptools
+  - wheel
+
+  # Python libraries
+  - pandas
+  - click
+  - loguru
+  - biopython
+  - dendropy=5.0.13
+  - pyrodigal=3.7.1
+  - pyrodigal-gv=0.3.2
+  - pyhmmer=0.12.3
+
+  # Bioinformatics tools
+  - diamond=2.2.8
+  - bwa-mem2=2.3
+  - samtools=1.24
+  - coverm=0.8.0
+  - kallisto=0.52.0

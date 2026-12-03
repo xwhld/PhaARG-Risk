@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "VirARG-Risk"
+version = "0.1.0"
+description = "A bioinformatics toolkit for multidimensional risk assessment of virus-borne antibiotic resistance genes."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas",
+    "click",
+    "loguru",
+    "biopython",
+    "dendropy==5.0.13",
+    "pyrodigal==3.7.1",
+    "pyrodigal-gv==0.3.2",
+    "pyhmmer==0.12.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/xwhld/VirARG-Risk"
+Repository = "https://github.com/xwhld/VirARG-Risk"
+Documentation = "https://github.com/xwhld/VirARG-Risk#readme"
+Issues = "https://github.com/xwhld/VirARG-Risk/issues"
+
+[project.scripts]
+VirARG-Risk = "varisk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["varisk", "varisk.*"]
+
+[tool.setuptools.package-data]
+varisk = ["report.html"]
