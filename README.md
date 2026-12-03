@@ -69,45 +69,45 @@ The composite scores are subsequently combined with transcripts per million (TPM
 
 The following details describe the implementation used in v0.1.0.
 
-**M2 special case.** Let \(V_i\) denote the number of detections of ARG subtype \(i\) in viral sequences, and let \(CHR_i\) denote its number of detections in retained non-plasmid, chromosome-like host scaffolds. M2 is calculated as:
+**M2 special case.** Let $V_i$ denote the number of detections of ARG subtype $i$ in viral sequences, and let $CHR_i$ denote its number of detections in retained non-plasmid, chromosome-like host scaffolds. M2 is calculated as:
 
-\[
+$$
 M_{2i} =
 \begin{cases}
 \dfrac{V_i}{V_i + CHR_i}, & CHR_i > 0,\\[6pt]
 0, & CHR_i = 0.
 \end{cases}
-\]
+$$
 
 Thus, M2 is assigned a value of zero when the corresponding ARG type–subtype combination is absent from the retained host chromosome-like sequences.
 
 **Host pathogenic relevance.** H1 and H2 are calculated from the supplied host MAGs carrying the corresponding ARG type–subtype combination. The current scoring implementation does not use explicit virus–host pair assignments for these H-score calculations.
 
-**Sample-level risk.** For sample \(k\), the risk contribution of each viral ARG-encoding gene is calculated from its TPM-normalized abundance and the sum of the composite risk scores for its retained ARG annotations:
+**Sample-level risk.** For sample $k$, the risk contribution of each viral ARG-encoding gene is calculated from its TPM-normalized abundance and the sum of the composite risk scores for its retained ARG annotations:
 
-\[
+$$
 SRB_k =
 \sum_{g \in G_{\mathrm{ARG}}}
 TPM_{gk}
 \left(
 \sum_{a \in A_g} RS_{s(a)}
 \right).
-\]
+$$
 
-Here, \(G_{\mathrm{ARG}}\) is the set of viral ARG-encoding genes with at least one valid retained risk annotation; \(TPM_{gk}\) is the abundance of gene \(g\) in sample \(k\); \(A_g\) is the set of retained ARG type–subtype annotations assigned to gene \(g\); and \(RS_{s(a)}\) is the composite risk score of the subtype associated with annotation \(a\). When a gene has multiple retained ARG annotations, their subtype risk scores are summed before multiplication by the gene TPM.
+Here, $G_{\mathrm{ARG}}$ is the set of viral ARG-encoding genes with at least one valid retained risk annotation; $TPM_{gk}$ is the abundance of gene $g$ in sample $k$; $A_g$ is the set of retained ARG type–subtype annotations assigned to gene $g$; and $RS_{s(a)}$ is the composite risk score of the subtype associated with annotation $a$. When a gene has multiple retained ARG annotations, their subtype risk scores are summed before multiplication by the gene TPM.
 
-**Viral scaffold-level risk.** For viral scaffold \(j\), the implementation sums its TPM-normalized abundance across all analyzed samples and weights this cumulative abundance by the sum of the risk scores for its retained gene-level ARG annotations:
+**Viral scaffold-level risk.** For viral scaffold $j$, the implementation sums its TPM-normalized abundance across all analyzed samples and weights this cumulative abundance by the sum of the risk scores for its retained gene-level ARG annotations:
 
-\[
+$$
 VRS_j =
 \left(\sum_{k=1}^{K} A_{jk}\right)
 \left(
 \sum_{g \in G_j}
 \sum_{a \in A_g} RS_{s(a)}
 \right).
-\]
+$$
 
-Here, \(A_{jk}\) is the TPM-normalized abundance of viral scaffold \(j\) in sample \(k\); \(K\) is the number of analyzed samples; \(G_j\) is the set of retained viral ARG-encoding genes on scaffold \(j\); and \(A_g\) is the set of retained ARG annotations assigned to gene \(g\). Each retained gene-level annotation contributes to the scaffold-level risk sum. Viral scaffolds are ranked by descending \(VRS_j\).
+Here, $A_{jk}$ is the TPM-normalized abundance of viral scaffold $j$ in sample $k$; $K$ is the number of analyzed samples; $G_j$ is the set of retained viral ARG-encoding genes on scaffold $j$; and $A_g$ is the set of retained ARG annotations assigned to gene $g$. Each retained gene-level annotation contributes to the scaffold-level risk sum. Viral scaffolds are ranked by descending $VRS_j$.
 
 ## Analytical workflow
 
