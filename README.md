@@ -155,7 +155,7 @@ The main environment includes Python 3.12, the Python packages required by VirAR
 
 | Package | Version | Role in VirARG-Risk |
 | --- | --- | --- |
-| `biopython` | Not pinned | Parses and writes FASTA files and handles biological sequence records. |
+| `biopython` | 1.88 | Parses and writes FASTA files and handles biological sequence records. |
 | `dendropy` | 5.0.13 | Reads phylogenetic trees and calculates phylogenetic distances. |
 | `pyrodigal` | 3.7.1 | Predicts coding sequences (CDSs) in host MAG sequences. |
 | `pyrodigal-gv` | 0.3.2 | Predicts coding sequences (CDSs) in viral sequences. |
