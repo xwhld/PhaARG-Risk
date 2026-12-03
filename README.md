@@ -129,7 +129,7 @@ VirARG-Risk uses a main Conda environment and four isolated Conda environments t
 ### Prerequisites
 
 - A Linux environment with Bash.
-- Conda (either Miniconda or Anaconda).
+- Conda (e.g., [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main) or [Miniforge](https://github.com/conda-forge/miniforge)).
 - Python 3.12 (installed automatically through the main environment configuration).
 - Sufficient storage for the software environments and reference databases.
 
