@@ -149,7 +149,29 @@ conda env create -y -f environment.yml
 conda activate VirARG-Risk
 ```
 
-The main environment includes Python 3.12, the required Python libraries, and the following bioinformatics tools:
+The main environment includes Python 3.12, the Python packages required by VirARG-Risk, and the command-line bioinformatics tools listed below.
+
+**Bioinformatics-related Python packages**
+
+| Package | Version | Role in VirARG-Risk |
+| --- | --- | --- |
+| `biopython` | Not pinned | Parses and writes FASTA files and handles biological sequence records. |
+| `dendropy` | 5.0.13 | Reads phylogenetic trees and calculates phylogenetic distances. |
+| `pyrodigal` | 3.7.1 | Predicts coding sequences (CDSs) in host MAG sequences. |
+| `pyrodigal-gv` | 0.3.2 | Predicts coding sequences (CDSs) in viral sequences. |
+| `pyhmmer` | 0.12.3 | Performs HMM-based searches against CheckV profiles during annotation. |
+
+**Supporting Python packages**
+
+| Package | Version | Role in VirARG-Risk |
+| --- | --- | --- |
+| `pandas` | Not pinned | Processes tabular data and reads/writes TSV files. |
+| `click` | Not pinned | Provides the command-line interface (CLI). |
+| `loguru` | Not pinned | Provides application logging. |
+
+Versions marked **Not pinned** are not explicitly fixed in `environment.yml`; Conda resolves compatible versions when creating the environment.
+
+**Command-line bioinformatics tools**
 
 | Tool | Version |
 | --- | --- |
