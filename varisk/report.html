@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${page_title}</title>
+<style>
+    :root{--ink:#182b3e;--muted:#607185;--line:#dce5ed;--canvas:#f4f7fa;--paper:#fff;
+          --accent:#236d95;--soft:#e8f2f7}*{box-sizing:border-box}
+    body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+         background:var(--canvas);color:var(--ink)}
+    .container{max-width:1180px;margin:auto;padding:26px 24px 54px}
+    .masthead{border-radius:17px;background:#183247;color:white;padding:34px 38px;margin-bottom:22px}
+    .masthead h1{font-size:28px;font-weight:730;margin:4px 0 7px}.masthead p{margin:0;color:#cbd9e2}
+    .kicker{color:#8fd3e6;font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+    .metric,.section{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+                     box-shadow:0 2px 9px rgba(22,50,73,.04)}
+    .metric{padding:19px 22px}.metric-label{font-size:12px;color:var(--muted)}
+    .metric-count{font-weight:740;font-size:29px;line-height:1.35;margin:9px 0 3px}
+    .metric-desc{font-size:11px;color:var(--muted)}
+    .section{padding:25px 29px;margin:0 0 19px}.section h2{font-size:19px;margin:0 0 14px}
+    .section h3{font-size:14px;margin:18px 0 9px}.note{color:var(--muted);margin:0 0 14px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+    .stacked-bar{display:flex;width:100%;height:25px;border-radius:5px;overflow:hidden;background:#e7edf1;margin:16px 0}
+    .stack-segment{height:100%}.legend{display:flex;gap:19px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+    .legend-item{display:inline-flex;align-items:center;gap:7px}.legend-item i{width:10px;height:10px;border-radius:2px}
+    .table-scroll{width:100%;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px}
+    th{background:#ecf3f7;color:#37536b;font-size:11px;letter-spacing:.25px;text-align:left;white-space:nowrap}
+    th,td{padding:10px 12px;border-bottom:1px solid #e7eef3}tbody tr:hover{background:#f6fafc}
+    td{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    td.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}
+    .ranked-bars{display:flex;flex-direction:column;gap:11px}.bar-row{display:grid;grid-template-columns:180px 1fr 95px;align-items:center;gap:11px}
+    .bar-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+    .bar-track{height:12px;background:#e8eff4;border-radius:6px;overflow:hidden}.bar-fill{height:100%;background:#2c80a6;border-radius:6px}
+    .bar-value{text-align:right;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+    .method-list{padding-left:18px;margin:10px 0}.method-list li{margin:8px 0}
+    .file-guide th,.file-guide td{padding:11px 13px;vertical-align:top}
+    .file-guide td{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.55}
+    .file-guide td:first-child{width:290px;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
+    .file-guide a{color:#236d95;text-decoration:none}.file-guide a:hover{text-decoration:underline}
+    .file-guide .group-heading th{background:#e1ebf1;color:#23455d;font-size:12px;padding:11px 13px}
+    @media(max-width:700px){.file-guide td:first-child{width:42%;white-space:normal;overflow-wrap:anywhere}}
+    .footer{text-align:center;margin:28px auto 0;color:var(--muted);font-size:11px}
+    @media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+    @media(max-width:550px){.container{padding:12px}.masthead{padding:22px}.section{padding:17px}
+    .metric{padding:14px}.metric-count{font-size:23px}.bar-row{grid-template-columns:100px 1fr 70px;gap:6px}}
+    @media print{body{background:#fff}.section,.metric{box-shadow:none;break-inside:avoid}
+    .container{max-width:none}.masthead{color:white;print-color-adjust:exact}}
+    
+    .language-links{float:right;font-size:12px;color:#dcecf2}.language-links a{color:#dcecf2;text-decoration:none}.language-links .active{font-weight:750;color:white}.language-links a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="masthead">
+<div class="language-links">${language_links}</div>
+<div class="kicker">${report_kicker}</div>
+<h1>${report_title}</h1>
+<p>${report_subtitle} · ${generated_label} ${generated}</p>
+</header>
+<div class="metrics">${cards}</div>
+<section class="section"><h2>${risk_level_heading}</h2>
+<p class="note">${risk_level_note}</p>
+${level_visual}
+${level_table}</section>
+<div class="two-col">
+<section class="section"><h2>${highest_samples_heading}</h2><p class="note">${highest_samples_note}</p>${sample_bars}</section>
+<section class="section"><h2>${highest_viruses_heading}</h2><p class="note">${highest_viruses_note}</p>${viral_bars}</section>
+</div>
+<section class="section"><h2>${highest_args_heading}</h2><p class="note">${highest_args_note}</p>${arg_table}</section>
+<section class="section"><h2>${arg_type_heading}</h2><p class="note">${arg_type_note}</p>${type_table}</section>
+<div class="two-col"><section class="section"><h2>${sample_table_heading}</h2>${sample_table}</section>
+<section class="section"><h2>${viral_table_heading}</h2>${viral_table}</section></div>
+${genome_sections}
+<section class="section"><h2>${file_guide_heading}</h2>
+<p class="note">${file_guide_note}</p>
+${file_guide}
+<p class="note" style="margin-top:13px">${file_guide_footer}</p></section>
+<section class="section"><h2>${interpretation_heading}</h2>
+${method_list}
+<p class="note">${interpretation_note} ${mapping_note}</p>
+</section>
+<div class="footer">${footer_label} · ${generated}</div>
+</div>
+</body>
+</html>
