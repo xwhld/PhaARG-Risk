@@ -163,13 +163,13 @@ The main environment includes Python 3.12, the Python packages required by VirAR
 
 **Command-line bioinformatics tools**
 
-| Tool | Version |
-| --- | --- |
-| DIAMOND | 2.2.8 |
-| BWA-MEM2 | 2.3 |
-| SAMtools | 1.24 |
-| CoverM | 0.8.0 |
-| Kallisto | 0.52.0 |
+| Tool | Version | Role in VirARG-Risk |
+| --- | --- | --- |
+| DIAMOND | 2.2.8 | Performs protein sequence similarity searches for ARG, virulence factor, and mobile genetic element annotation. |
+| BWA-MEM2 | 2.3 | Aligns paired-end metagenomic reads to viral scaffold sequences. |
+| SAMtools | 1.24 | Converts, filters, sorts, and indexes read-alignment files (BAM) for downstream abundance estimation. |
+| CoverM | 0.8.0 | Calculates viral scaffold-level read counts and TPM-normalized abundance from BAM alignments. |
+| Kallisto | 0.52.0 | Quantifies host and viral coding-sequence abundance from paired-end reads, reporting estimated counts and TPM. |
 
 ### Step 2. Install VirARG-Risk
 
