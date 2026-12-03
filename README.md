@@ -115,12 +115,12 @@ VirARG-Risk consists of six analytical modules coordinated through a unified com
 
 | Module | Description | Main tools |
 | --- | --- | --- |
-| `prepare` | Standardize sequence identifiers, predict coding sequences (CDSs), and extract genomic coordinates. | Pyrodigal, Pyrodigal-gv |
-| `characterize` | Identify non-plasmid, chromosome-like host scaffolds and calculate host-to-pathogen phylogenetic distances. | geNomad, MOB-suite, Platon, GTDB-Tk, DendroPy |
-| `annotate` | Annotate ARGs, viral hallmark genes, virulence factors, and non-phage MGEs. | DIAMOND, PyHMMER |
-| `abundance` | Quantify viral scaffold and CDS abundance across paired-end read samples. | BWA-MEM2, SAMtools, CoverM, Kallisto |
-| `risk` | Calculate multidimensional ARG risk scores and abundance-weighted sample and viral scaffold risks. | VirARG-Risk |
-| `report` | Consolidate results, restore sequence identifiers, and generate English and Chinese HTML reports. | VirARG-Risk |
+| prepare | Standardize sequence identifiers, predict coding sequences (CDSs), and extract genomic coordinates. | Pyrodigal, Pyrodigal-gv |
+| characterize | Identify non-plasmid, chromosome-like host scaffolds and calculate host-to-pathogen phylogenetic distances. | geNomad, MOB-suite, Platon, GTDB-Tk, DendroPy |
+| annotate | Annotate ARGs, viral hallmark genes, virulence factors, and non-phage MGEs. | DIAMOND, PyHMMER |
+| abundance | Quantify viral scaffold and CDS abundance across paired-end read samples. | BWA-MEM2, SAMtools, CoverM, Kallisto |
+| risk | Calculate multidimensional ARG risk scores and abundance-weighted sample and viral scaffold risks. | VirARG-Risk |
+| report | Consolidate results, restore sequence identifiers, and generate English and Chinese HTML reports. | VirARG-Risk |
 
 ## Installation
 
