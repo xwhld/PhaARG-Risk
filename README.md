@@ -161,16 +161,6 @@ The main environment includes Python 3.12, the Python packages required by VirAR
 | `pyrodigal-gv` | 0.3.2 | Predicts coding sequences (CDSs) in viral sequences. |
 | `pyhmmer` | 0.12.3 | Performs HMM-based searches against CheckV profiles during annotation. |
 
-**Supporting Python packages**
-
-| Package | Version | Role in VirARG-Risk |
-| --- | --- | --- |
-| `pandas` | Not pinned | Processes tabular data and reads/writes TSV files. |
-| `click` | Not pinned | Provides the command-line interface (CLI). |
-| `loguru` | Not pinned | Provides application logging. |
-
-Versions marked **Not pinned** are not explicitly fixed in `environment.yml`; Conda resolves compatible versions when creating the environment.
-
 **Command-line bioinformatics tools**
 
 | Tool | Version |
