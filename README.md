@@ -74,7 +74,7 @@ The following details describe the implementation used in v0.1.0.
 $$
 M_{2i} =
 \begin{cases}
-\dfrac{V_i}{V_i + CHR_i}, & CHR_i > 0,\\[6pt]
+\dfrac{V_i}{V_i + CHR_i}, & CHR_i > 0,\\
 0, & CHR_i = 0.
 \end{cases}
 $$
