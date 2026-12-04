@@ -323,7 +323,7 @@ def diamond_mobileog(protein_file, database, outdir, threads=16):
     return annotated
 
 
-def run(input_dir, outdir, database=None, host_associations=None, threads=16, arg_identity=60, arg_query_cover=80, arg_subject_cover=50):
+def run(input_dir, outdir, database=None, threads=16, arg_identity=60, arg_query_cover=80, arg_subject_cover=50):
     """Annotate host and viral proteins with ARGs, VFDB, CheckV, and mobileOG.
 
     Parameters
@@ -334,8 +334,6 @@ def run(input_dir, outdir, database=None, host_associations=None, threads=16, ar
         Annotation-stage output directory.
     database : Path or None, optional
         Reference database root; defaults to the project database directory.
-    host_associations : Path or None, optional
-        Reserved for subsequent host association analyses.
     threads : int, optional
         Number of DIAMOND or PyHMMER CPU threads.
     arg_identity : float, optional

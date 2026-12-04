@@ -125,7 +125,7 @@ def run_abundance(input_dir, reads_table, outdir, threads=16, task_count=4):
     abundance.run(input_dir=input_dir, reads_table=reads_table, outdir=outdir, threads=threads, task_count=task_count)
 
 
-def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, host_associations: Path | None = None, database: Path | None = None, genomad_db: Path | None = None, gtdbtk_db: Path | None = None, pathogen_reference: Path | None = None, min_class_score: float = 0.7, skip_scaffold_classification: bool = False, risk_config: Path | None = None, threads: int = 16, task_count: int = 4, tmpdir: Path | None = None, arg_identity: float = 60, arg_query_cover: float = 80, arg_subject_cover: float = 50) -> None:
+def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, database: Path | None = None, genomad_db: Path | None = None, gtdbtk_db: Path | None = None, pathogen_reference: Path | None = None, min_class_score: float = 0.7, skip_scaffold_classification: bool = False, risk_config: Path | None = None, threads: int = 16, task_count: int = 4, tmpdir: Path | None = None, arg_identity: float = 60, arg_query_cover: float = 80, arg_subject_cover: float = 50) -> None:
     """Execute the six-stage VirARG-Risk workflow in dependency order.
 
     Parameters
@@ -138,8 +138,6 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, hos
         Three-column sequencing sample TSV.
     outdir : Path
         Root workflow output directory.
-    host_associations : Path or None, optional
-        Virus-host associations.
     database : Path or None, optional
         Reference database root.
     genomad_db : Path or None, optional
@@ -180,16 +178,15 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, hos
     root = Path(outdir).expanduser().resolve()
     directories = create_output_dirs(root)
     db_dir = Path(database).expanduser().resolve() if database is not None else Path(__file__).resolve().parent.parent / "database"
-    associations = Path(host_associations).expanduser().resolve() if host_associations is not None else None
     risk_parameters = Path(risk_config).expanduser().resolve() if risk_config is not None else None
     if risk_parameters is None and (db_dir / "PathogenDB" / "Pathogen_Info.tsv").is_file():
         risk_parameters = db_dir / "PathogenDB" / "Pathogen_Info.tsv"
     stages = [
         ("prepare", {"virus_fasta": Path(virus_fasta).expanduser().resolve(), "host_list": Path(host_list).expanduser().resolve(), "outdir": directories["prepare"], "threads": threads, "task_count": task_count}),
         ("characterize", {"input_dir": directories["prepare"], "outdir": directories["characterize"], "database": db_dir, "genomad_db": genomad_db, "gtdbtk_db": gtdbtk_db, "pathogen_reference": pathogen_reference, "threads": threads, "task_count": task_count}),
-        ("annotate", {"input_dir": directories["prepare"], "outdir": directories["annotate"], "database": db_dir, "host_associations": associations, "threads": threads, "arg_identity": arg_identity, "arg_query_cover": arg_query_cover, "arg_subject_cover": arg_subject_cover}),
+        ("annotate", {"input_dir": directories["prepare"], "outdir": directories["annotate"], "database": db_dir, "threads": threads, "arg_identity": arg_identity, "arg_query_cover": arg_query_cover, "arg_subject_cover": arg_subject_cover}),
         ("abundance", {"input_dir": root, "outdir": directories["abundance"], "reads_table": reads_table, "threads": threads, "task_count": task_count}),
-        ("risk", {"input_dir": root, "outdir": directories["risk"], "host_associations": associations, "risk_config": risk_parameters}),
+        ("risk", {"input_dir": root, "outdir": directories["risk"], "risk_config": risk_parameters}),
         ("report", {"input_dir": root, "outdir": directories["report"]}),
     ]
 

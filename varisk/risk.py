@@ -406,7 +406,7 @@ def _locate_pathogen_info(root, risk_config=None):
     )
 
 
-def run(input_dir, outdir, host_associations=None, risk_config=None):
+def run(input_dir, outdir, risk_config=None):
     """Execute the VirARG-Risk risk stage using outputs of preceding stages.
 
     Parameters
@@ -415,9 +415,6 @@ def run(input_dir, outdir, host_associations=None, risk_config=None):
         Workflow root containing 02.characterize, 03.annotate and 04.abundance.
     outdir : Path
         Output directory (normally 05.risk).
-    host_associations : Path or None, optional
-        Accepted for pipeline CLI compatibility; the confirmed M/C/H model
-        groups ARGs by Type and Subtype without association-level weighting.
     risk_config : Path or None, optional
         Optional Pathogen_Info.tsv file or JSON with a pathogen_info path.
 
@@ -455,8 +452,6 @@ def run(input_dir, outdir, host_associations=None, risk_config=None):
     output_dir.mkdir(parents=True, exist_ok=True)
     logger.info(f"Starting ARG risk assessment: {root}")
     logger.info(f"Using reference pathogen information: {pathogen_file}")
-    if host_associations is not None:
-        logger.debug("host_associations is accepted but not used in the confirmed Type–Subtype risk formulas.")
 
     scaffolds = identify_scaffold(characterization_dir)
     mobility = calculate_mobility(annotation_dir, scaffolds, outdir=output_dir)
