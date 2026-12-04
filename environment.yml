@@ -1,4 +1,4 @@
-name: VirARG-Risk
+name: PhaARG-Risk
 
 channels:
   - conda-forge

@@ -1,8 +1,8 @@
-# VirARG-Risk
+# PhaARG-Risk
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Platform](https://img.shields.io/badge/platform-Linux-green) ![License](https://img.shields.io/badge/license-Non--Commercial-orange) [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24788240.svg)](https://doi.org/10.5281/zenodo.24788240)
 
-**VirARG-Risk** is a bioinformatics toolkit for the identification, multidimensional risk assessment, and prioritization of virus-borne antibiotic resistance genes (ARGs) in metagenomic datasets.
+**PhaARG-Risk** is a bioinformatics toolkit for the identification, multidimensional risk assessment, and prioritization of virus-borne antibiotic resistance genes (ARGs) in metagenomic datasets.
 
 ## Contents
 
@@ -17,9 +17,9 @@
 
 ## Overview
 
-VirARG-Risk integrates viral and bacterial genomic features, functional annotations, clinical information, and metagenomic abundance profiles to evaluate the potential risks associated with virus-borne ARGs. The framework extends the multidimensional resistome risk assessment approach described by [Li et al. (2025)](https://doi.org/10.1126/sciadv.adt8073) to the context of virus-mediated ARG dissemination.
+PhaARG-Risk integrates viral and bacterial genomic features, functional annotations, clinical information, and metagenomic abundance profiles to evaluate the potential risks associated with virus-borne ARGs. The framework extends the multidimensional resistome risk assessment approach described by [Li et al. (2025)](https://doi.org/10.1126/sciadv.adt8073) to the context of virus-mediated ARG dissemination.
 
-Given viral scaffolds, predicted bacterial host metagenome-assembled genomes (MAGs), and quality-controlled paired-end sequencing reads, VirARG-Risk performs an integrated analysis and generates risk scores at the ARG subtype, environmental sample, and viral scaffold levels.
+Given viral scaffolds, predicted bacterial host metagenome-assembled genomes (MAGs), and quality-controlled paired-end sequencing reads, PhaARG-Risk performs an integrated analysis and generates risk scores at the ARG subtype, environmental sample, and viral scaffold levels.
 
 ### Key features
 
@@ -32,7 +32,7 @@ Given viral scaffolds, predicted bacterial host metagenome-assembled genomes (MA
 
 ## Risk assessment framework
 
-VirARG-Risk evaluates each ARG type–subtype combination using three dimensions, each comprising two indicators:
+PhaARG-Risk evaluates each ARG type–subtype combination using three dimensions, each comprising two indicators:
 
 | Dimension | Indicator | Description |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Here, $A_{jk}$ is the TPM-normalized abundance of viral scaffold $j$ in sample $
 
 ## Analytical workflow
 
-VirARG-Risk consists of six analytical modules coordinated through a unified command-line interface (CLI).
+PhaARG-Risk consists of six analytical modules coordinated through a unified command-line interface (CLI).
 
 | Module | Description | Main tools |
 | --- | --- | --- |
@@ -121,12 +121,14 @@ VirARG-Risk consists of six analytical modules coordinated through a unified com
 | characterize | Identify non-plasmid, chromosome-like host scaffolds and calculate host-to-pathogen phylogenetic distances. | geNomad, MOB-suite, Platon, GTDB-Tk, DendroPy |
 | annotate | Annotate ARGs, viral hallmark genes, virulence factors, and non-phage MGEs. | DIAMOND, PyHMMER |
 | abundance | Quantify viral scaffold and CDS abundance across paired-end read samples. | BWA-MEM2, SAMtools, CoverM, Kallisto |
-| risk | Calculate multidimensional ARG risk scores and abundance-weighted sample and viral scaffold risks. | VirARG-Risk |
-| report | Consolidate results, restore sequence identifiers, and generate English and Chinese HTML reports. | VirARG-Risk |
+| risk | Calculate multidimensional ARG risk scores and abundance-weighted sample and viral scaffold risks. | PhaARG-Risk |
+| report | Consolidate results, restore sequence identifiers, and generate English and Chinese HTML reports. | PhaARG-Risk |
 
 ## Reference database
 
 The companion **VirARG-Risk Reference Database v1.0** is available from Zenodo:
+
+> **Naming note:** The Zenodo record and archive were originally published under the name **VirARG-Risk Reference Database v1.0**. Their title and filenames are retained unchanged to preserve download, checksum, and citation compatibility.
 
 - **DOI:** [10.5281/zenodo.24788240](https://doi.org/10.5281/zenodo.24788240)
 - **Zenodo record:** [VirARG-Risk Reference Database v1.0](https://zenodo.org/records/24788240)
@@ -153,21 +155,21 @@ Do not use the archive if checksum verification fails. Download it again and rep
 Choose a persistent storage location with sufficient free disk space. For example:
 
 ```bash
-mkdir -p /data/VirARG-Risk
-tar -xzf VirARG-Risk_DB_v1.0.tar.gz -C /data/VirARG-Risk
+mkdir -p /data/PhaARG-Risk
+tar -xzf VirARG-Risk_DB_v1.0.tar.gz -C /data/PhaARG-Risk
 ```
 
 After extraction, inspect the directory structure:
 
 ```bash
-find /data/VirARG-Risk -maxdepth 2 -type d | sort
+find /data/PhaARG-Risk -maxdepth 2 -type d | sort
 ```
 
 **Important:** Set the database path to the directory that directly contains the database subdirectories listed below. If the archive creates an additional top-level directory, use that inner directory as the database root.
 
 ### Expected database directory structure
 
-VirARG-Risk uses the following directory names under the database root:
+PhaARG-Risk uses the following directory names under the database root:
 
 ```text
 database/
@@ -192,7 +194,7 @@ database/
     └── pathogen reference genome FASTA files
 ```
 
-The directory names and key filenames are used by the current VirARG-Risk implementation. Do not rename these directories or required files. The PathogenDB directory should contain the reference genome FASTA files used by the workflow. The `GTDB/` entry may be a symbolic link to an external GTDB-Tk release directory (for example, `release232`); VirARG-Risk resolves the link automatically and uses its target as `GTDBTK_DATA_PATH`.
+The directory names and key filenames are used by the current PhaARG-Risk implementation. Do not rename these directories or required files. The PathogenDB directory should contain the reference genome FASTA files used by the workflow. The `GTDB/` entry may be a symbolic link to an external GTDB-Tk release directory (for example, `release232`); PhaARG-Risk resolves the link automatically and uses its target as `GTDBTK_DATA_PATH`.
 
 ### Configure the database path
 
@@ -201,7 +203,7 @@ The `--database` option specifies the database root directory. We recommend supp
 For example:
 
 ```bash
-DATABASE_ROOT="/data/VirARG-Risk/database_root"
+DATABASE_ROOT="/data/PhaARG-Risk/database_root"
 ```
 
 Use the actual directory that directly contains `ARGs/`, `Hallmark/`, `VFDB/`, `mobileOG/`, `geNomad/`, `Platon/`, `MOBsuite/`, `GTDB/`, and `PathogenDB/`. If GTDB-Tk is installed in an external release directory, create `GTDB/` as a symbolic link to that release, for example:
@@ -210,7 +212,7 @@ Use the actual directory that directly contains `ARGs/`, `Hallmark/`, `VFDB/`, `
 ln -s /mnt/sdb/share/database/Tools/GTDB/release232 "$DATABASE_ROOT/GTDB"
 ```
 
-Only the `--database` option is needed. VirARG-Risk automatically locates geNomad under `geNomad/` and GTDB-Tk under `GTDB/` inside the supplied database root. Separate `--genomad-db` and `--gtdbtk-db` options are no longer supported.
+Only the `--database` option is needed. PhaARG-Risk automatically locates geNomad under `geNomad/` and GTDB-Tk under `GTDB/` inside the supplied database root. Separate `--genomad-db` and `--gtdbtk-db` options are no longer supported.
 
 ### Database version and licensing information
 
@@ -220,11 +222,11 @@ The Zenodo record includes:
 - `THIRD_PARTY_LICENSES.txt`: third-party attribution and license notices.
 - `VirARG-Risk_DB_v1.0.tar.gz.sha256`: archive integrity checksum.
 
-Review the version and licensing documents before using or redistributing database materials. The VirARG-Risk software license does not replace or override the original licenses or terms of third-party databases and reference data.
+Review the version and licensing documents before using or redistributing database materials. The PhaARG-Risk software license does not replace or override the original licenses or terms of third-party databases and reference data.
 
 ## Installation
 
-VirARG-Risk uses a main Conda environment and four isolated Conda environments to reduce dependency conflicts among external bioinformatics tools.
+PhaARG-Risk uses a main Conda environment and four isolated Conda environments to reduce dependency conflicts among external bioinformatics tools.
 
 ### Prerequisites
 
@@ -236,24 +238,24 @@ VirARG-Risk uses a main Conda environment and four isolated Conda environments t
 Clone the repository and enter its root directory before running the installation commands:
 
 ```bash
-git clone https://github.com/xwhld/VirARG-Risk.git
-cd VirARG-Risk
+git clone https://github.com/xwhld/PhaARG-Risk.git
+cd PhaARG-Risk
 ```
 
 ### Step 1. Create the main environment
 
-Create and activate the `VirARG-Risk` Conda environment using the provided [environment.yml](environment.yml):
+Create and activate the `PhaARG-Risk` Conda environment using the provided [environment.yml](environment.yml):
 
 ```bash
 conda env create -y -f environment.yml
-conda activate VirARG-Risk
+conda activate PhaARG-Risk
 ```
 
-The main environment includes Python 3.12, the Python packages required by VirARG-Risk, and the command-line bioinformatics tools listed below.
+The main environment includes Python 3.12, the Python packages required by PhaARG-Risk, and the command-line bioinformatics tools listed below.
 
 **Bioinformatics-related Python packages**
 
-| Package | Version | Role in VirARG-Risk |
+| Package | Version | Role in PhaARG-Risk |
 | --- | --- | --- |
 | biopython | 1.88 | Parses and writes FASTA files and handles biological sequence records. |
 | dendropy | 5.0.13 | Reads phylogenetic trees and calculates phylogenetic distances. |
@@ -263,7 +265,7 @@ The main environment includes Python 3.12, the Python packages required by VirAR
 
 **Command-line bioinformatics tools**
 
-| Tool | Version | Role in VirARG-Risk |
+| Tool | Version | Role in PhaARG-Risk |
 | --- | --- | --- |
 | DIAMOND | 2.2.8 | Performs protein sequence similarity searches for ARG, virulence factor, and mobile genetic element annotation. |
 | BWA-MEM2 | 2.3 | Aligns paired-end metagenomic reads to viral scaffold sequences. |
@@ -271,9 +273,9 @@ The main environment includes Python 3.12, the Python packages required by VirAR
 | CoverM | 0.8.0 | Calculates viral scaffold-level read counts and TPM-normalized abundance from BAM alignments. |
 | Kallisto | 0.52.0 | Quantifies host and viral coding-sequence abundance from paired-end reads, reporting estimated counts and TPM. |
 
-### Step 2. Install VirARG-Risk
+### Step 2. Install PhaARG-Risk
 
-With the main environment activated, install VirARG-Risk from the repository root:
+With the main environment activated, install PhaARG-Risk from the repository root:
 
 ```bash
 pip install .
@@ -282,17 +284,17 @@ pip install .
 Verify that the command-line entry point is available:
 
 ```bash
-VirARG-Risk --version
-VirARG-Risk --help
+PhaARG-Risk --version
+PhaARG-Risk --help
 ```
 
 ### Step 3. Set up isolated environments
 
-VirARG-Risk provides two methods for setting up the four isolated Conda environments: automatic installation and manual installation.
+PhaARG-Risk provides two methods for setting up the four isolated Conda environments: automatic installation and manual installation.
 
 #### Method 1. Automatic installation (Recommended)
 
-Run `setup_envs.py` in the activated `VirARG-Risk` main environment:
+Run `setup_envs.py` in the activated `PhaARG-Risk` main environment:
 
 ```bash
 python setup_envs.py
@@ -352,21 +354,21 @@ $CONDA_PREFIX/
     └── VirARG-Platon/
 ```
 
-VirARG-Risk automatically invokes the external tools from these environments. Users do not need to activate them individually during analysis.
+PhaARG-Risk automatically invokes the external tools from these environments. Users do not need to activate them individually during analysis.
 
 ### Step 4. Prepare reference databases
 
 Follow the [Reference database](#reference-database) instructions to download, verify, and extract the database package.
 
-Before analysis, confirm that the database root contains the required subdirectories and files. Then provide this directory with the `--database` option when running VirARG-Risk. For example:
+Before analysis, confirm that the database root contains the required subdirectories and files. Then provide this directory with the `--database` option when running PhaARG-Risk. For example:
 
 ```bash
-VirARG-Risk run \
+PhaARG-Risk run \
   --virus-fasta /path/to/viral_scaffolds.fasta \
   --host-list /path/to/host_genomes.tsv \
   --reads-table /path/to/reads.tsv \
   --database "$DATABASE_ROOT" \
-  --outdir /path/to/virarg_results \
+  --outdir /path/to/phaarg_results \
   --threads 16 \
   --task-count 4
 ```
@@ -413,29 +415,29 @@ The following commands are available after installation:
 
 | Command | Function |
 | --- | --- |
-| `VirARG-Risk run` | Execute the complete six-stage workflow. |
-| `VirARG-Risk prepare` | Prepare viral and host genomic sequences and predict CDSs. |
-| `VirARG-Risk characterize` | Characterize host scaffolds and infer phylogenetic relationships. |
-| `VirARG-Risk annotate` | Perform functional annotation. |
-| `VirARG-Risk abundance` | Quantify viral scaffold and gene abundance. |
-| `VirARG-Risk risk` | Calculate ARG, sample, and viral scaffold risk scores. |
-| `VirARG-Risk report` | Generate consolidated results and visualization reports. |
+| `PhaARG-Risk run` | Execute the complete six-stage workflow. |
+| `PhaARG-Risk prepare` | Prepare viral and host genomic sequences and predict CDSs. |
+| `PhaARG-Risk characterize` | Characterize host scaffolds and infer phylogenetic relationships. |
+| `PhaARG-Risk annotate` | Perform functional annotation. |
+| `PhaARG-Risk abundance` | Quantify viral scaffold and gene abundance. |
+| `PhaARG-Risk risk` | Calculate ARG, sample, and viral scaffold risk scores. |
+| `PhaARG-Risk report` | Generate consolidated results and visualization reports. |
 
 For command-specific input requirements, parameter descriptions, and output locations, consult the corresponding `--help` page. For example:
 
 ```bash
-VirARG-Risk run --help
-VirARG-Risk risk --help
+PhaARG-Risk run --help
+PhaARG-Risk risk --help
 ```
 
-The standalone `VirARG-Risk risk` command also requires `--database`. It automatically reads `PathogenDB/Pathogen_Info.tsv` from that database root; no separate risk configuration file is needed.
+The standalone `PhaARG-Risk risk` command also requires `--database`. It automatically reads `PathogenDB/Pathogen_Info.tsv` from that database root; no separate risk configuration file is needed.
 
 
 ## Citation
 
-**The VirARG-Risk software manuscript has not yet been published.** Please do not cite an unpublished VirARG-Risk software paper. For research using this project, cite the VirARG-Risk reference database and the original publications for the databases and software tools that were used in your analysis.
+**The PhaARG-Risk software manuscript has not yet been published.** Please do not cite an unpublished PhaARG-Risk software paper. For research using this project, cite the PhaARG-Risk reference database and the original publications for the databases and software tools that were used in your analysis.
 
-### VirARG-Risk reference database
+### Companion reference database (Zenodo record retains the original VirARG-Risk name)
 
 If you use the companion **VirARG-Risk Reference Database v1.0**, cite its Zenodo record:
 
@@ -460,7 +462,7 @@ Cite the original publication(s) corresponding to the database resources include
 
 ### Bioinformatics software and libraries
 
-The following are the principal tools and libraries used by the VirARG-Risk v0.1.0 workflow. Cite the publications for the tools that were used in your analysis. Versions shown here are those specified in the repository's environment configuration.
+The following are the principal tools and libraries used by the PhaARG-Risk v0.1.0 workflow. Cite the publications for the tools that were used in your analysis. Versions shown here are those specified in the repository's environment configuration.
 
 - **DIAMOND 2.2.8:** Buchfink, B., Reuter, K., & Drost, H.-G. (2021). Sensitive protein alignments at tree-of-life scale using DIAMOND. *Nature Methods*, 18, 366–368. https://doi.org/10.1038/s41592-021-01101-x
 - **geNomad 1.13.0:** Camargo et al. (2024), cited above. This publication describes both the tool and its marker-based classification framework.
@@ -491,16 +493,16 @@ This methodological reference does not replace citations to the specific databas
 
 ### Software manuscript status
 
-The VirARG-Risk software manuscript has not yet been published. When citing the implementation itself, identify the repository and the exact version or Git commit used; do not present the software as a published journal article. The repository's `CITATION.cff` file provides machine-readable metadata for citing the software source code.
+The PhaARG-Risk software manuscript has not yet been published. When citing the implementation itself, identify the repository and the exact version or Git commit used; do not present the software as a published journal article. The repository's `CITATION.cff` file provides machine-readable metadata for citing the software source code.
 
 ## License
 
-The original VirARG-Risk software source code, scripts, and accompanying documentation owned by the copyright holder are distributed under the **VirARG-Risk Non-Commercial Software License, Version 1.0**.
+The original PhaARG-Risk software source code, scripts, and accompanying documentation owned by the copyright holder are distributed under the **VirARG-Risk Non-Commercial Software License, Version 1.0**.
 
 The software is available for permitted non-commercial purposes, including academic and scientific research, education, teaching, and personal learning. Commercial use requires prior written authorization from the copyright holder.
 
 See the [LICENSE](LICENSE) file for the complete terms.
 
-Third-party software, reference databases, sequences, HMM profiles, database indexes, and annotations are **not** covered by the VirARG-Risk software license. They remain subject to their respective original licenses, copyright notices, and terms of use. See the `THIRD_PARTY_LICENSES.txt` file provided with the Zenodo database record for third-party attribution and licensing information.
+Third-party software, reference databases, sequences, HMM profiles, database indexes, and annotations are **not** covered by the PhaARG-Risk software license. They remain subject to their respective original licenses, copyright notices, and terms of use. See the `THIRD_PARTY_LICENSES.txt` file provided with the Zenodo database record for third-party attribution and licensing information.
 
-For commercial licensing inquiries concerning the original VirARG-Risk software, please contact the project maintainers.
+For commercial licensing inquiries concerning the original PhaARG-Risk software, please contact the project maintainers.

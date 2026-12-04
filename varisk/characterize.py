@@ -309,4 +309,4 @@ def run(input_dir, outdir, database=None, pathogen_reference=None, threads=16, t
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use 'VirARG-Risk characterize --help' to run this module.")
+    raise SystemExit("Use 'PhaARG-Risk characterize --help' to run this module.")

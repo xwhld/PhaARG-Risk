@@ -346,4 +346,4 @@ def run(virus_fasta, host_list, outdir, threads=16, task_count=4):
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use 'VirARG-Risk prepare --help' to run this module.")
+    raise SystemExit("Use 'PhaARG-Risk prepare --help' to run this module.")

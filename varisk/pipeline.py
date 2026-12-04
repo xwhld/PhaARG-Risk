@@ -127,7 +127,7 @@ def run_abundance(input_dir, reads_table, outdir, threads=16, task_count=4):
 
 
 def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, database: Path | None = None, pathogen_reference: Path | None = None, min_class_score: float = 0.7, skip_scaffold_classification: bool = False, threads: int = 16, task_count: int = 4, tmpdir: Path | None = None, arg_identity: float = 60, arg_query_cover: float = 80, arg_subject_cover: float = 50) -> None:
-    """Execute the six-stage VirARG-Risk workflow in dependency order.
+    """Execute the six-stage PhaARG-Risk workflow in dependency order.
 
     Parameters
     ----------
@@ -191,7 +191,7 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
         os.environ["TMPDIR"] = str(temporary)
         tempfile.tempdir = str(temporary)
     started = time.perf_counter()
-    logger.info(f"Starting VirARG-Risk workflow: {root}")
+    logger.info(f"Starting PhaARG-Risk workflow: {root}")
     try:
         for stage, options in stages:
             stage_started = time.perf_counter()
@@ -202,7 +202,7 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
                 logger.exception(f"Failed stage: {stage}")
                 raise RuntimeError(f"Workflow stopped at {stage}: {exc}") from exc
             logger.success(f"Completed {STAGE_DIRS[stage]} in {time.perf_counter() - stage_started:.1f} seconds")
-        logger.success(f"VirARG-Risk completed in {time.perf_counter() - started:.1f} seconds")
+        logger.success(f"PhaARG-Risk completed in {time.perf_counter() - started:.1f} seconds")
     finally:
         if old_tmpdir is None:
             os.environ.pop("TMPDIR", None)
@@ -212,4 +212,4 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use 'VirARG-Risk run --help' to execute the workflow.")
+    raise SystemExit("Use 'PhaARG-Risk run --help' to execute the workflow.")

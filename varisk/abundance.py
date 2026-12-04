@@ -314,4 +314,4 @@ def run(input_dir, outdir, reads_table=None, reads1=None, reads2=None, sample_id
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use 'VirARG-Risk abundance --help' to run this module.")
+    raise SystemExit("Use 'PhaARG-Risk abundance --help' to run this module.")

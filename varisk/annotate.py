@@ -55,7 +55,7 @@ def diamond_args(protein_file, database, outdir, prefix, threads=16, arg_identit
     outdir.mkdir(parents=True, exist_ok=True)
 
     # Search ARGs reference sequences with user-defined thresholds.
-    with tempfile.TemporaryDirectory(prefix="virarg_args_") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="phaarg_args_") as temp_dir:
         align_file = Path(temp_dir) / "args_align.tsv"
         command = ["diamond", "blastp", "--query", str(protein_file), "--db", str(db_file), "--out", str(align_file), "--threads", str(threads), "--quiet", "--sensitive", "--evalue", "1e-5", "--id", str(arg_identity), "--query-cover", str(arg_query_cover), "--subject-cover", str(arg_subject_cover), "--max-target-seqs", "25", "--max-hsps", "1", "--outfmt", "6", *DIAMOND_COLUMNS]
         logger.info(f"Annotating {prefix} proteins against ARGs using DIAMOND")
@@ -128,7 +128,7 @@ def diamond_vfdb(protein_file, database, outdir, threads=16):
 
     # Run DIAMOND and store intermediate alignments in a temporary directory.
     # DIAMOND applies the final identity and coverage thresholds directly.
-    with tempfile.TemporaryDirectory(prefix="virarg_vfdb_") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="phaarg_vfdb_") as temp_dir:
         align_file = Path(temp_dir) / "vfdb_align.tsv"
         command = ["diamond", "blastp", "--query", str(protein_file), "--db", str(db_file), "--out", str(align_file), "--threads", str(threads), "--quiet", "--sensitive", "--evalue", "1e-5", "--id", "80", "--query-cover", "70", "--subject-cover", "50", "--max-target-seqs", "3", "--max-hsps", "1", "--outfmt", "6", *DIAMOND_COLUMNS]
         logger.info("Annotating host proteins against VFDB Set A using DIAMOND")
@@ -282,7 +282,7 @@ def diamond_mobileog(protein_file, database, outdir, threads=16):
     outdir.mkdir(parents=True, exist_ok=True)
 
     # Retain multiple candidates so that non-phage matches can be selected.
-    with tempfile.TemporaryDirectory(prefix="virarg_mobileog_") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="phaarg_mobileog_") as temp_dir:
         align_file = Path(temp_dir) / "mobileog_align.tsv"
         command = ["diamond", "blastp", "--query", str(protein_file), "--db", str(db_file), "--out", str(align_file), "--threads", str(threads), "--quiet", "--sensitive", "--evalue", "1e-5", "--id", "60", "--query-cover", "80", "--subject-cover", "50", "--max-target-seqs", "25", "--max-hsps", "1", "--outfmt", "6", *DIAMOND_COLUMNS]
         logger.info("Annotating host MGE markers against mobileOG-db using DIAMOND")
@@ -373,4 +373,4 @@ def run(input_dir, outdir, database=None, threads=16, arg_identity=60, arg_query
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use 'VirARG-Risk annotate --help' to run this module.")
+    raise SystemExit("Use 'PhaARG-Risk annotate --help' to run this module.")

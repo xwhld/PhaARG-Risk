@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Execute the six-stage VirARG-Risk workflow through the installed CLI."""
+"""Execute the six-stage PhaARG-Risk workflow through the installed CLI."""
 from __future__ import annotations
 from pathlib import Path
 from . import pipeline
@@ -43,4 +43,4 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use 'VirARG-Risk run --help' and 'VirARG-Risk run' after installation.")
+    raise SystemExit("Use 'PhaARG-Risk run --help' and 'PhaARG-Risk run' after installation.")

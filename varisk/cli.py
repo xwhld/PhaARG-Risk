@@ -13,7 +13,7 @@ import click
 from loguru import logger
 
 
-PACKAGE_NAME = "VirARG-Risk"
+PACKAGE_NAME = "PhaARG-Risk"
 INPUT_FILE = click.Path(exists=True, file_okay=True, dir_okay=False, readable=True, path_type=Path)
 INPUT_DIR = click.Path(exists=True, file_okay=False, dir_okay=True, readable=True, path_type=Path)
 OUTPUT_DIR = click.Path(file_okay=False, dir_okay=True, path_type=Path)
@@ -85,7 +85,7 @@ def _dispatch(module_name: str, entrypoint_name: str = "run", **options: Any) ->
     # Keep the report directory free of log files; write report logs to the workflow root.
     logger.remove()
     log_dir = Path(options["input_dir"]).expanduser().resolve() if module_name == "report" else Path.cwd()
-    logger.add(log_dir / "VirARG-Risk.log", level="TRACE", format="{time:YYYY-MM-DD HH:mm:ss} {level} {message}", encoding="utf-8", enqueue=True)
+    logger.add(log_dir / "PhaARG-Risk.log", level="TRACE", format="{time:YYYY-MM-DD HH:mm:ss} {level} {message}", encoding="utf-8", enqueue=True)
 
     try:
         module = import_module(f".{module_name}", package=__package__ or "varisk")
@@ -100,17 +100,17 @@ def _dispatch(module_name: str, entrypoint_name: str = "run", **options: Any) ->
         raise
 
     except Exception as exc:
-        logger.exception(f"VirARG-Risk command failed: {module_name}.{entrypoint_name}")
+        logger.exception(f"PhaARG-Risk command failed: {module_name}.{entrypoint_name}")
         raise click.ClickException(str(exc)) from exc
 
     finally:
         logger.complete()
 
 
-@click.group(cls=OrderedGroup, context_settings={"help_option_names": ["-h", "--help"], "max_content_width": 200}, epilog="Run 'VirARG-Risk COMMAND --help' for command-specific help.")
-@click.version_option(_get_version(), "-v", "--version", prog_name="VirARG-Risk", message="%(prog)s %(version)s")
+@click.group(cls=OrderedGroup, context_settings={"help_option_names": ["-h", "--help"], "max_content_width": 200}, epilog="Run 'PhaARG-Risk COMMAND --help' for command-specific help.")
+@click.version_option(_get_version(), "-v", "--version", prog_name="PhaARG-Risk", message="%(prog)s %(version)s")
 def main() -> None:
-    """VirARG-Risk: identification and integrated risk assessment of viral ARGs."""
+    """PhaARG-Risk: identification and integrated risk assessment of viral ARGs."""
 
 
 @main.command(help="Run the complete six-stage viral ARG risk workflow.")
@@ -194,4 +194,4 @@ def report(**options: Any) -> None:
 
 
 if __name__ == "__main__":
-    main(prog_name="VirARG-Risk")
+    main(prog_name="PhaARG-Risk")

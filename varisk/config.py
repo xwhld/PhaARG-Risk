@@ -22,7 +22,7 @@ def resolve_database_paths(database_root, required=None):
     Parameters
     ----------
     database_root : Path
-        Required directory directly containing the VirARG-Risk database subdirectories.
+        Required directory directly containing the PhaARG-Risk database subdirectories.
     required : tuple or list of str or None, optional
         Keys from DATABASE_SUBDIRS that must exist. If omitted, all database
         subdirectories are required.

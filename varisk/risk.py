@@ -350,7 +350,7 @@ def calculate_risk(input_dir, mobility, clinical, pathogenicity, abundance_dir=N
 
 
 def run(input_dir, outdir, database):
-    """Execute the VirARG-Risk risk stage using outputs of preceding stages.
+    """Execute the PhaARG-Risk risk stage using outputs of preceding stages.
 
     Parameters
     ----------
@@ -406,4 +406,4 @@ def run(input_dir, outdir, database):
 
 
 if __name__ == "__main__":
-    raise SystemExit("Use 'VirARG-Risk risk --help' to execute this stage.")
+    raise SystemExit("Use 'PhaARG-Risk risk --help' to execute this stage.")

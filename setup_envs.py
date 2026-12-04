@@ -4,7 +4,7 @@
 # @Email   : wei.xu@catas.cn
 # @Time    : 2026/11/02
 # @Software: PyCharm
-"""Install the isolated Conda environments required by VirARG-Risk."""
+"""Install the isolated Conda environments required by PhaARG-Risk."""
 
 import json, os, shutil, subprocess, sys
 from pathlib import Path
