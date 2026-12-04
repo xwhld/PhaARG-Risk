@@ -1,6 +1,6 @@
 # VirARG-Risk
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Platform](https://img.shields.io/badge/platform-Linux-green) ![License](https://img.shields.io/badge/license-Non--Commercial-orange)
+![Version](https://img.shields.io/badge/version-0.1.0-blue) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Platform](https://img.shields.io/badge/platform-Linux-green) ![License](https://img.shields.io/badge/license-Non--Commercial-orange) [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24788240.svg)](https://doi.org/10.5281/zenodo.24788240)
 
 **VirARG-Risk** is a bioinformatics toolkit for the identification, multidimensional risk assessment, and prioritization of virus-borne antibiotic resistance genes (ARGs) in metagenomic datasets.
 
@@ -9,6 +9,7 @@
 - [Overview](#overview)
 - [Risk assessment framework](#risk-assessment-framework)
 - [Analytical workflow](#analytical-workflow)
+- [Reference database](#reference-database)
 - [Installation](#installation)
 - [Command-line interface](#command-line-interface)
 - [License](#license)
@@ -121,6 +122,28 @@ VirARG-Risk consists of six analytical modules coordinated through a unified com
 | abundance | Quantify viral scaffold and CDS abundance across paired-end read samples. | BWA-MEM2, SAMtools, CoverM, Kallisto |
 | risk | Calculate multidimensional ARG risk scores and abundance-weighted sample and viral scaffold risks. | VirARG-Risk |
 | report | Consolidate results, restore sequence identifiers, and generate English and Chinese HTML reports. | VirARG-Risk |
+
+## Reference database
+
+The companion VirARG-Risk Reference Database v1.0 is publicly available from Zenodo:
+
+- **DOI:** [10.5281/zenodo.24788240](https://doi.org/10.5281/zenodo.24788240)
+- **Zenodo record:** [VirARG-Risk Reference Database v1.0](https://zenodo.org/records/24788240)
+- **Database archive:** `VirARG-Risk_DB_v1.0.tar.gz` (approximately 4.41 GB).
+
+Download the archive and its accompanying `VirARG-Risk_DB_v1.0.tar.gz.sha256` checksum file from the Zenodo record. Verify the archive before extraction:
+
+```bash
+sha256sum -c VirARG-Risk_DB_v1.0.tar.gz.sha256
+```
+
+Then extract the archive:
+
+```bash
+tar -xzf VirARG-Risk_DB_v1.0.tar.gz
+```
+
+The Zenodo record also provides `database_versions.tsv` and `THIRD_PARTY_LICENSES.txt`. Review these files before using or redistributing the database. Third-party resources remain subject to their respective source licenses and terms; the software license in this repository does not override those terms.
 
 ## Installation
 
@@ -256,7 +279,7 @@ VirARG-Risk automatically invokes the external tools from these environments. Us
 
 ### Step 4. Prepare reference databases
 
-Reference databases must be available and properly configured before running a complete analysis. Database download, installation, and configuration instructions are being prepared; consult the repository documentation for the current database requirements and setup guidance.
+Download and extract the reference database as described in [Reference database](#reference-database). Ensure that the extracted database files are available at the paths expected by your VirARG-Risk configuration before running a complete analysis.
 
 ## Command-line interface
 
