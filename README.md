@@ -125,25 +125,97 @@ VirARG-Risk consists of six analytical modules coordinated through a unified com
 
 ## Reference database
 
-The companion VirARG-Risk Reference Database v1.0 is publicly available from Zenodo:
+The companion **VirARG-Risk Reference Database v1.0** is available from Zenodo:
 
 - **DOI:** [10.5281/zenodo.24788240](https://doi.org/10.5281/zenodo.24788240)
 - **Zenodo record:** [VirARG-Risk Reference Database v1.0](https://zenodo.org/records/24788240)
-- **Database archive:** `VirARG-Risk_DB_v1.0.tar.gz` (approximately 4.41 GB).
+- **Archive:** `VirARG-Risk_DB_v1.0.tar.gz` (approximately 4.41 GB).
 
-Download the archive and its accompanying `VirARG-Risk_DB_v1.0.tar.gz.sha256` checksum file from the Zenodo record. Verify the archive before extraction:
+### Download and verify
+
+Download both the database archive and its SHA256 checksum file, `VirARG-Risk_DB_v1.0.tar.gz.sha256`, from the Zenodo record. Place the two files in the same directory and verify the archive before extraction:
 
 ```bash
 sha256sum -c VirARG-Risk_DB_v1.0.tar.gz.sha256
 ```
 
-Then extract the archive:
+The expected result is:
 
-```bash
-tar -xzf VirARG-Risk_DB_v1.0.tar.gz
+```text
+VirARG-Risk_DB_v1.0.tar.gz: OK
 ```
 
-The Zenodo record also provides `database_versions.tsv` and `THIRD_PARTY_LICENSES.txt`. Review these files before using or redistributing the database. Third-party resources remain subject to their respective source licenses and terms; the software license in this repository does not override those terms.
+Do not use the archive if checksum verification fails. Download it again and repeat the check.
+
+### Extract the database
+
+Choose a persistent storage location with sufficient free disk space. For example:
+
+```bash
+mkdir -p /data/VirARG-Risk
+tar -xzf VirARG-Risk_DB_v1.0.tar.gz -C /data/VirARG-Risk
+```
+
+After extraction, inspect the directory structure:
+
+```bash
+find /data/VirARG-Risk -maxdepth 2 -type d | sort
+```
+
+**Important:** Set the database path to the directory that directly contains the database subdirectories listed below. If the archive creates an additional top-level directory, use that inner directory as the database root.
+
+### Expected database directory structure
+
+VirARG-Risk uses the following directory names under the database root:
+
+```text
+database_root/
+├── ARGs/
+│   ├── ARGs_Seq.dmnd
+│   └── ARGs_info.tsv
+├── Hallmark/
+│   ├── checkv_hmms.hmm
+│   └── checkv_hmms.tsv
+├── VFDB/
+│   ├── VFDB_setA_Seq.dmnd
+│   └── VFDB_setA_Info.tsv
+├── mobileOG/
+│   ├── mobileOG_Seq.dmnd
+│   └── mobileOG_Info.tsv
+├── geNomad/
+├── Platon/
+├── MOBsuite/
+├── GTDB/
+└── PathogenDB/
+    ├── Pathogen_Info.tsv
+    └── pathogen reference genome FASTA files
+```
+
+The directory names and key filenames are used by the current VirARG-Risk implementation. Do not rename these directories or required files. The PathogenDB directory should contain the reference genome FASTA files used by the workflow.
+
+### Configure the database path
+
+The `--database` option specifies the database root directory. We recommend supplying this option explicitly, especially when the database is stored outside the software installation directory.
+
+For example:
+
+```bash
+DATABASE_ROOT="/data/VirARG-Risk/database_root"
+```
+
+Use the actual directory that directly contains `ARGs/`, `Hallmark/`, `VFDB/`, `mobileOG/`, `geNomad/`, `Platon/`, `MOBsuite/`, `GTDB/`, and `PathogenDB/`.
+
+The `--genomad-db` and `--gtdbtk-db` options can be used when the geNomad or GTDB-Tk reference database is stored separately from the main database root. If omitted, VirARG-Risk looks for these resources under `geNomad/` and `GTDB/` within the specified database root.
+
+### Database version and licensing information
+
+The Zenodo record includes:
+
+- `database_versions.tsv`: database source and version information.
+- `THIRD_PARTY_LICENSES.txt`: third-party attribution and license notices.
+- `VirARG-Risk_DB_v1.0.tar.gz.sha256`: archive integrity checksum.
+
+Review the version and licensing documents before using or redistributing database materials. The VirARG-Risk software license does not replace or override the original licenses or terms of third-party databases and reference data.
 
 ## Installation
 
@@ -279,9 +351,58 @@ VirARG-Risk automatically invokes the external tools from these environments. Us
 
 ### Step 4. Prepare reference databases
 
-Download and extract the reference database as described in [Reference database](#reference-database). Ensure that the extracted database files are available at the paths expected by your VirARG-Risk configuration before running a complete analysis.
+Follow the [Reference database](#reference-database) instructions to download, verify, and extract the database package.
+
+Before analysis, confirm that the database root contains the required subdirectories and files. Then provide this directory with the `--database` option when running VirARG-Risk. For example:
+
+```bash
+VirARG-Risk run \
+  --virus-fasta /path/to/viral_scaffolds.fasta \
+  --host-list /path/to/host_genomes.tsv \
+  --reads-table /path/to/reads.tsv \
+  --database "$DATABASE_ROOT" \
+  --outdir /path/to/virarg_results \
+  --threads 16 \
+  --task-count 4
+```
+
+The automatic environment setup script installs the isolated software environments; it does **not** download or install the reference database package. Database download and extraction are separate steps.
 
 ## Command-line interface
+
+### Input file formats
+
+The complete workflow requires three input files:
+
+**1. Viral scaffold FASTA (`--virus-fasta`)**
+
+A nucleotide FASTA file containing the viral scaffolds to be analyzed.
+
+**2. Host genome list (`--host-list`)**
+
+A tab-separated file containing either one column of host genome FASTA paths, or two columns with genome identifiers and paths. The two-column format is:
+
+```text
+GenomeID	GenomePath
+MAG_001	/path/to/MAG_001.fna
+MAG_002	/path/to/MAG_002.fna
+```
+
+Paths can be absolute or relative to the directory containing the host list.
+
+**3. Paired-end read table (`--reads-table`)**
+
+A tab-separated file with exactly three columns: `SampleID`, `ForwardRead`, and `ReverseRead`.
+
+```text
+SampleID	ForwardRead	ReverseRead
+Sample_1	/path/to/Sample_1_R1.fastq.gz	/path/to/Sample_1_R2.fastq.gz
+Sample_2	/path/to/Sample_2_R1.fastq.gz	/path/to/Sample_2_R2.fastq.gz
+```
+
+Each sample must have a unique identifier and a valid forward/reverse read pair. Relative read paths are resolved relative to the directory containing the read table.
+
+### Available commands
 
 The following commands are available after installation:
 
@@ -303,12 +424,12 @@ VirARG-Risk run --help
 
 ## License
 
-VirARG-Risk is distributed under the VirARG-Risk Non-Commercial License.
+The original VirARG-Risk software source code, scripts, and accompanying documentation owned by the copyright holder are distributed under the **VirARG-Risk Non-Commercial Software License, Version 1.0**.
 
-The software is freely available for non-commercial academic research, education, and personal use. Commercial use requires prior written authorization from the copyright holder(s).
+The software is available for permitted non-commercial purposes, including academic and scientific research, education, teaching, and personal learning. Commercial use requires prior written authorization from the copyright holder.
 
-See the [LICENSE](LICENSE) file for full terms.
+See the [LICENSE](LICENSE) file for the complete terms.
 
-Third-party software and databases are subject to their respective licenses and terms.
+Third-party software, reference databases, sequences, HMM profiles, database indexes, and annotations are **not** covered by the VirARG-Risk software license. They remain subject to their respective original licenses, copyright notices, and terms of use. See the `THIRD_PARTY_LICENSES.txt` file provided with the Zenodo database record for third-party attribution and licensing information.
 
-For commercial licensing inquiries, please contact the project maintainers.
+For commercial licensing inquiries concerning the original VirARG-Risk software, please contact the project maintainers.
