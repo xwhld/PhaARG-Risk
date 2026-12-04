@@ -9,7 +9,7 @@ import os, shutil, subprocess, dendropy
 from pathlib import Path
 import pandas as pd
 from loguru import logger
-from .config import DEFAULT_DATABASE, DATABASE_SUBDIRS, EXTERNAL_TOOLS, submit_task
+from .config import DATABASE_SUBDIRS, EXTERNAL_TOOLS, submit_task, resolve_database_paths
 
 
 def create_commands(host_files, outdir, database, genomad_db, threads):
@@ -248,7 +248,7 @@ def run_gtdbtk(input_dir, outdir, database, gtdbtk_db, pathogen_reference=None, 
 
 
 
-def run(input_dir, outdir, database=None, genomad_db=None, gtdbtk_db=None, pathogen_reference=None, threads=16, task_count=4):
+def run(input_dir, outdir, database=None, pathogen_reference=None, threads=16, task_count=4):
     """
     Run host MAG scaffold classification and BAC120 tree inference.
 
@@ -260,10 +260,6 @@ def run(input_dir, outdir, database=None, genomad_db=None, gtdbtk_db=None, patho
         Characterization output directory.
     database : Path or None, optional
         Reference database root directory.
-    genomad_db : Path or None, optional
-        geNomad reference database directory.
-    gtdbtk_db : Path or None, optional
-        GTDB-Tk reference database directory.
     pathogen_reference : Path or None, optional
         Reserved optional pathogen database override.
     threads : int, optional
@@ -278,7 +274,7 @@ def run(input_dir, outdir, database=None, genomad_db=None, gtdbtk_db=None, patho
     """
     input_dir = Path(input_dir).expanduser().resolve()
     outdir = Path(outdir).expanduser().resolve()
-    database = Path(database).expanduser().resolve() if database is not None else DEFAULT_DATABASE
+    database, database_paths = resolve_database_paths(database, required=("genomad", "gtdbtk", "platon", "mobsuite", "pathogens"))
     outdir.mkdir(parents=True, exist_ok=True)
 
     # Validate runtime parameters.
@@ -292,8 +288,8 @@ def run(input_dir, outdir, database=None, genomad_db=None, gtdbtk_db=None, patho
         raise FileNotFoundError(f"No host genome FASTA files found: {host_dir}")
 
     # Locate reference databases.
-    genomad_db = Path(genomad_db).expanduser().resolve() if genomad_db is not None else database / DATABASE_SUBDIRS["genomad"]
-    gtdbtk_db = Path(gtdbtk_db).expanduser().resolve() if gtdbtk_db is not None else database / DATABASE_SUBDIRS["gtdbtk"]
+    genomad_db = database_paths["genomad"]
+    gtdbtk_db = database_paths["gtdbtk"]
 
     # Allocate CPU threads across parallel classification tasks.
     workers = min(threads, task_count, len(host_files) * 3)

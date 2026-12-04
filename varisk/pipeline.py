@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 import pandas as pd
 from loguru import logger
+from .config import resolve_database_paths
 
 STAGE_DIRS = {"prepare": "01.prepare", "characterize": "02.characterize", "annotate": "03.annotate",
               "abundance": "04.abundance","risk": "05.risk","report": "06.report",}
@@ -125,7 +126,7 @@ def run_abundance(input_dir, reads_table, outdir, threads=16, task_count=4):
     abundance.run(input_dir=input_dir, reads_table=reads_table, outdir=outdir, threads=threads, task_count=task_count)
 
 
-def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, database: Path | None = None, genomad_db: Path | None = None, gtdbtk_db: Path | None = None, pathogen_reference: Path | None = None, min_class_score: float = 0.7, skip_scaffold_classification: bool = False, risk_config: Path | None = None, threads: int = 16, task_count: int = 4, tmpdir: Path | None = None, arg_identity: float = 60, arg_query_cover: float = 80, arg_subject_cover: float = 50) -> None:
+def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, database: Path | None = None, pathogen_reference: Path | None = None, min_class_score: float = 0.7, skip_scaffold_classification: bool = False, risk_config: Path | None = None, threads: int = 16, task_count: int = 4, tmpdir: Path | None = None, arg_identity: float = 60, arg_query_cover: float = 80, arg_subject_cover: float = 50) -> None:
     """Execute the six-stage VirARG-Risk workflow in dependency order.
 
     Parameters
@@ -140,10 +141,6 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
         Root workflow output directory.
     database : Path or None, optional
         Reference database root.
-    genomad_db : Path or None, optional
-        Optional geNomad reference database override.
-    gtdbtk_db : Path or None, optional
-        Optional GTDB-Tk reference database override.
     pathogen_reference : Path or None, optional
         Curated high-risk pathogen reference genomes.
     min_class_score : float, optional
@@ -177,13 +174,13 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
     read_sample_table(reads_table)
     root = Path(outdir).expanduser().resolve()
     directories = create_output_dirs(root)
-    db_dir = Path(database).expanduser().resolve() if database is not None else Path(__file__).resolve().parent.parent / "database"
+    db_dir, database_paths = resolve_database_paths(database)
     risk_parameters = Path(risk_config).expanduser().resolve() if risk_config is not None else None
-    if risk_parameters is None and (db_dir / "PathogenDB" / "Pathogen_Info.tsv").is_file():
-        risk_parameters = db_dir / "PathogenDB" / "Pathogen_Info.tsv"
+    if risk_parameters is None and (database_paths["pathogens"] / "Pathogen_Info.tsv").is_file():
+        risk_parameters = database_paths["pathogens"] / "Pathogen_Info.tsv"
     stages = [
         ("prepare", {"virus_fasta": Path(virus_fasta).expanduser().resolve(), "host_list": Path(host_list).expanduser().resolve(), "outdir": directories["prepare"], "threads": threads, "task_count": task_count}),
-        ("characterize", {"input_dir": directories["prepare"], "outdir": directories["characterize"], "database": db_dir, "genomad_db": genomad_db, "gtdbtk_db": gtdbtk_db, "pathogen_reference": pathogen_reference, "threads": threads, "task_count": task_count}),
+        ("characterize", {"input_dir": directories["prepare"], "outdir": directories["characterize"], "database": db_dir, "pathogen_reference": pathogen_reference, "threads": threads, "task_count": task_count}),
         ("annotate", {"input_dir": directories["prepare"], "outdir": directories["annotate"], "database": db_dir, "threads": threads, "arg_identity": arg_identity, "arg_query_cover": arg_query_cover, "arg_subject_cover": arg_subject_cover}),
         ("abundance", {"input_dir": root, "outdir": directories["abundance"], "reads_table": reads_table, "threads": threads, "task_count": task_count}),
         ("risk", {"input_dir": root, "outdir": directories["risk"], "risk_config": risk_parameters}),

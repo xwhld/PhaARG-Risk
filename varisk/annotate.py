@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 import pyhmmer
 from loguru import logger
-from .config import DEFAULT_DATABASE, DATABASE_SUBDIRS
+from .config import DATABASE_SUBDIRS, resolve_database_paths
 
 
 DIAMOND_COLUMNS = ["qseqid", "qlen", "qstart", "qend", "sseqid", "slen", "sstart", "send", "qstrand", "evalue", "length", "pident", "qcovhsp", "scovhsp", "bitscore", "nident", "mismatch", "positive", "gapopen", "gaps", "cigar"]
@@ -351,7 +351,7 @@ def run(input_dir, outdir, database=None, threads=16, arg_identity=60, arg_query
     # Resolve input, output, and database paths.
     input_dir = Path(input_dir).expanduser().resolve()
     outdir = Path(outdir).expanduser().resolve()
-    database = Path(database).expanduser().resolve() if database is not None else DEFAULT_DATABASE
+    database, _ = resolve_database_paths(database, required=("args", "hallmark", "vfdb", "mobileog"))
     outdir.mkdir(parents=True, exist_ok=True)
 
     if threads < 1:

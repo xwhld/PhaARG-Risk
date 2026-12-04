@@ -170,7 +170,7 @@ find /data/VirARG-Risk -maxdepth 2 -type d | sort
 VirARG-Risk uses the following directory names under the database root:
 
 ```text
-database_root/
+database/
 ├── ARGs/
 │   ├── ARGs_Seq.dmnd
 │   └── ARGs_info.tsv
@@ -192,7 +192,7 @@ database_root/
     └── pathogen reference genome FASTA files
 ```
 
-The directory names and key filenames are used by the current VirARG-Risk implementation. Do not rename these directories or required files. The PathogenDB directory should contain the reference genome FASTA files used by the workflow.
+The directory names and key filenames are used by the current VirARG-Risk implementation. Do not rename these directories or required files. The PathogenDB directory should contain the reference genome FASTA files used by the workflow. The `GTDB/` entry may be a symbolic link to an external GTDB-Tk release directory (for example, `release232`); VirARG-Risk resolves the link automatically and uses its target as `GTDBTK_DATA_PATH`.
 
 ### Configure the database path
 
@@ -204,9 +204,13 @@ For example:
 DATABASE_ROOT="/data/VirARG-Risk/database_root"
 ```
 
-Use the actual directory that directly contains `ARGs/`, `Hallmark/`, `VFDB/`, `mobileOG/`, `geNomad/`, `Platon/`, `MOBsuite/`, `GTDB/`, and `PathogenDB/`.
+Use the actual directory that directly contains `ARGs/`, `Hallmark/`, `VFDB/`, `mobileOG/`, `geNomad/`, `Platon/`, `MOBsuite/`, `GTDB/`, and `PathogenDB/`. If GTDB-Tk is installed in an external release directory, create `GTDB/` as a symbolic link to that release, for example:
 
-The `--genomad-db` and `--gtdbtk-db` options can be used when the geNomad or GTDB-Tk reference database is stored separately from the main database root. If omitted, VirARG-Risk looks for these resources under `geNomad/` and `GTDB/` within the specified database root.
+```bash
+ln -s /mnt/sdb/share/database/Tools/GTDB/release232 "$DATABASE_ROOT/GTDB"
+```
+
+Only the `--database` option is needed. VirARG-Risk automatically locates geNomad under `geNomad/` and GTDB-Tk under `GTDB/` inside the supplied database root. Separate `--genomad-db` and `--gtdbtk-db` options are no longer supported.
 
 ### Database version and licensing information
 
