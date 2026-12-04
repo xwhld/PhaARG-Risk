@@ -5,10 +5,10 @@
 # @Time    : 2026/11/12
 # @Software: PyCharm
 from __future__ import annotations
-import json
 from pathlib import Path
 import pandas as pd
 from loguru import logger
+from .config import resolve_database_paths
 
 def identify_scaffold(input_dir):
     """
@@ -349,61 +349,7 @@ def calculate_risk(input_dir, mobility, clinical, pathogenicity, abundance_dir=N
     logger.success(f"Risk assessment completed: {len(risk)} ARG type-subtype combinations, {len(sample_risk)} samples and {len(viral_risk)} viral scaffolds.")
 
 
-def _locate_pathogen_info(root, risk_config=None):
-    """Locate Pathogen_Info.tsv or read its path from an optional JSON config.
-
-    Parameters
-    ----------
-    root : Path
-        Workflow output root containing numbered stages.
-    risk_config : Path or None, optional
-        JSON file containing a ``pathogen_info`` path; relative paths use the
-        JSON file's parent directory. A Pathogen_Info.tsv can also be supplied
-        directly as risk_config.
-
-    Returns
-    -------
-    Path
-        Existing pathogen information table.
-    """
-    root = Path(root)
-
-    if risk_config is not None:
-        config_file = Path(risk_config).expanduser().resolve()
-        if not config_file.is_file():
-            raise FileNotFoundError(f"Risk configuration file not found: {config_file}")
-        if config_file.suffix.lower() == ".tsv":
-            return config_file
-        if config_file.suffix.lower() != ".json":
-            raise ValueError("risk_config must be a JSON file or a Pathogen_Info.tsv file.")
-        with config_file.open(encoding="utf-8") as handle:
-            settings = json.load(handle)
-        if not isinstance(settings, dict) or not settings.get("pathogen_info"):
-            raise ValueError("Risk JSON config must contain a nonempty 'pathogen_info' path.")
-        table = Path(settings["pathogen_info"]).expanduser()
-        if not table.is_absolute():
-            table = config_file.parent / table
-        table = table.resolve()
-        if not table.is_file():
-            raise FileNotFoundError(f"Configured Pathogen_Info.tsv not found: {table}")
-        return table
-
-    candidates = [
-        root / "Pathogen_Info.tsv",
-        root / "02.characterize" / "Pathogen_Info.tsv",
-    ]
-    for table in candidates:
-        if table.is_file():
-            return table
-    locations = "\n".join(f"  - {path}" for path in candidates)
-    raise FileNotFoundError(
-        "Could not locate Pathogen_Info.tsv. Checked:\n"
-        f"{locations}\n"
-        "Supply --risk-config as a Pathogen_Info.tsv or JSON file pointing to it."
-    )
-
-
-def run(input_dir, outdir, risk_config=None):
+def run(input_dir, outdir, database):
     """Execute the VirARG-Risk risk stage using outputs of preceding stages.
 
     Parameters
@@ -412,8 +358,8 @@ def run(input_dir, outdir, risk_config=None):
         Workflow root containing 02.characterize, 03.annotate and 04.abundance.
     outdir : Path
         Output directory (normally 05.risk).
-    risk_config : Path or None, optional
-        Optional Pathogen_Info.tsv file or JSON with a pathogen_info path.
+    database : Path
+        Database root containing PathogenDB/Pathogen_Info.tsv.
 
     Returns
     -------
@@ -426,7 +372,8 @@ def run(input_dir, outdir, risk_config=None):
     annotation_dir = root / "03.annotate"
     abundance_dir = root / "04.abundance"
     matrix_file = characterization_dir / "GTDBtk_Distance_Matrix.tsv"
-    pathogen_file = _locate_pathogen_info(root, risk_config)
+    database_root, database_paths = resolve_database_paths(database, required=("pathogens",))
+    pathogen_file = database_paths["pathogens"] / "Pathogen_Info.tsv"
 
     required = [
         characterization_dir / "Host_genomad_merged.tsv",

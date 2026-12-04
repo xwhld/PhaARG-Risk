@@ -425,7 +425,10 @@ For command-specific input requirements, parameter descriptions, and output loca
 
 ```bash
 VirARG-Risk run --help
+VirARG-Risk risk --help
 ```
+
+The standalone `VirARG-Risk risk` command also requires `--database`. It automatically reads `PathogenDB/Pathogen_Info.tsv` from that database root; no separate risk configuration file is needed.
 
 
 ## Citation

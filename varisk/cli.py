@@ -118,7 +118,6 @@ def main() -> None:
 @click.option("--host-list", type=INPUT_FILE, required=True, help="Host MAG FASTA path list or two-column TSV.")
 @click.option("--reads-table", type=INPUT_FILE, required=True, help="TSV with SampleID, ForwardRead, ReverseRead.")
 @click.option("--database", type=INPUT_DIR, required=True, help="Required database root containing ARGs/, geNomad/, GTDB/, Hallmark/, mobileOG/, MOBsuite/, PathogenDB/, Platon/ and VFDB.")
-@click.option("--risk-config", type=INPUT_FILE, help="Optional risk-scoring configuration file.")
 @click.option("--arg-identity", type=click.FloatRange(min=0, max=100), default=60, show_default=True, help="Minimum ARG sequence identity (%).")
 @click.option("--arg-query-cover", type=click.FloatRange(min=0, max=100), default=80, show_default=True, help="Minimum ARG query coverage (%).")
 @click.option("--arg-subject-cover", type=click.FloatRange(min=0, max=100), default=50, show_default=True, help="Minimum ARG subject coverage (%).")
@@ -179,7 +178,7 @@ def abundance(**options: Any) -> None:
 
 @main.command(help="Score ARG, viral and sample risks using M, C and H.")
 @click.option("--input-dir", type=INPUT_DIR, required=True, help="Root directory containing preceding stage outputs.")
-@click.option("--risk-config", type=INPUT_FILE, help="Optional risk-scoring configuration file.")
+@click.option("--database", type=INPUT_DIR, required=True, help="Required database root containing PathogenDB/Pathogen_Info.tsv.")
 @click.option("-o", "--outdir", type=OUTPUT_DIR, default=".", show_default=True, help="Risk assessment output directory.")
 def risk(**options: Any) -> None:
     """Evaluate ARG, virus and sample risk scores."""
