@@ -426,43 +426,66 @@ VirARG-Risk run --help
 
 ## Citation
 
-If you use **VirARG-Risk** in academic research, please cite the software and specify the version used.
+**The VirARG-Risk software manuscript has not yet been published.** Please do not cite an unpublished VirARG-Risk software paper. For research using this project, cite the VirARG-Risk reference database and the original publications for the databases and software tools that were used in your analysis.
 
-### Software
+### VirARG-Risk reference database
 
-The current repository version is **0.1.0**. Until a versioned software release is archived with its own DOI, use the following repository citation:
-
-> Xu, W. (2026). *VirARG-Risk: A bioinformatics toolkit for multidimensional risk assessment of virus-borne antibiotic resistance genes* (Version 0.1.0) [Computer software]. GitHub. https://github.com/xwhld/VirARG-Risk
-
-BibTeX:
-
-```bibtex
-@software{xu2026virarg_risk,
-  author  = {Xu, Wei},
-  title   = {{VirARG-Risk}: A bioinformatics toolkit for multidimensional risk assessment of virus-borne antibiotic resistance genes},
-  version = {0.1.0},
-  year    = {2026},
-  url     = {https://github.com/xwhld/VirARG-Risk}
-}
-```
-
-For reproducibility, report the exact software version or Git commit used in your analysis. When a version-specific software DOI becomes available, prefer citing that archived release.
-
-### Reference database
-
-If you use the companion **VirARG-Risk Reference Database v1.0**, cite the database record separately:
+If you use the companion **VirARG-Risk Reference Database v1.0**, cite its Zenodo record:
 
 > VirARG-Risk Reference Database v1.0. Zenodo. https://doi.org/10.5281/zenodo.24788240
 
-Use the DOI and version corresponding to the database release actually used. The software and reference database are separate research resources and should be cited separately.
+Please cite the database version actually used. The software repository and the reference database are separate research resources.
+
+### Reference databases
+
+Cite the original publication(s) corresponding to the database resources included in or used with your analysis:
+
+- **CARD (Comprehensive Antibiotic Resistance Database):** Alcock, B. P., Huynh, W., Chalil, R., et al. (2023). CARD 2023: expanded curation, support for machine learning, and resistome prediction at the Comprehensive Antibiotic Resistance Database. *Nucleic Acids Research*, 51(D1), D690–D699. https://doi.org/10.1093/nar/gkac920
+- **SARG (Structured ARG database):** Yang, Y., Jiang, X., Chai, B., et al. (2016). ARGs-OAP: online analysis pipeline for antibiotic resistance genes detection from metagenomic data using an integrated structured ARG-database. *Bioinformatics*, 32(15), 2346–2351. https://doi.org/10.1093/bioinformatics/btw136  
+  For **SARG v2.0**, also cite: Yin, X., Jiang, X.-T., Chai, B., et al. (2018). ARGs-OAP v2.0 with an expanded SARG database and Hidden Markov Models for enhancement characterization and quantification of antibiotic resistance genes in environmental metagenomes. *Bioinformatics*, 34(13), 2263–2270. https://doi.org/10.1093/bioinformatics/bty053
+- **VFDB (Virulence Factor Database):** cite the paper matching the VFDB release included in your database package. Liu, B., Zheng, D., Zhou, S., Chen, L., & Yang, J. (2022). VFDB 2022: a general classification scheme for bacterial virulence factors. *Nucleic Acids Research*, 50(D1), D912–D917. https://doi.org/10.1093/nar/gkab1107  
+  For the 2025 resource update, cite: Zhou, S., Liu, B., Zheng, D., Chen, L., & Yang, J. (2025). VFDB 2025: an integrated resource for exploring anti-virulence compounds. *Nucleic Acids Research*, 53(D1), D871–D877. https://doi.org/10.1093/nar/gkae968
+- **mobileOG-db:** Brown, C. L., Mullet, J., Hindi, F., et al. (2022). mobileOG-db: a manually curated database of protein families mediating the life cycle of bacterial mobile genetic elements. *Applied and Environmental Microbiology*, 88(18), e00991-22. https://doi.org/10.1128/aem.00991-22
+- **CheckV hallmark HMM profiles:** Nayfach, S., Camargo, A. P., Schulz, F., et al. (2021). CheckV assesses the quality and completeness of metagenome-assembled viral genomes. *Nature Biotechnology*, 39, 578–585. https://doi.org/10.1038/s41587-020-00774-7
+- **geNomad marker database:** cite Camargo, A. P., Roux, S., Schulz, F., et al. (2024). Identification of mobile genetic elements with geNomad. *Nature Biotechnology*, 42, 1303–1312. https://doi.org/10.1038/s41587-023-01953-y
+- **GTDB (Genome Taxonomy Database):** Parks, D. H., Chuvochina, M., Rinke, C., Mussig, A. J., Chaumeil, P.-A., & Hugenholtz, P. (2022). GTDB: an ongoing census of bacterial and archaeal diversity through a phylogenetically consistent, rank normalized and complete genome-based taxonomy. *Nucleic Acids Research*, 50(D1), D785–D794. https://doi.org/10.1093/nar/gkab776
+- **PathogenDB:** use the source publications and genome accession records for the pathogen reference genomes included in the package. Consult `Pathogen_Info.tsv` and the database version/source metadata to identify the exact records. A separate PathogenDB paper is not specified here because the upstream database identity and release need to be confirmed before assigning a citation.
+
+### Bioinformatics software and libraries
+
+The following are the principal tools and libraries used by the VirARG-Risk v0.1.0 workflow. Cite the publications for the tools that were used in your analysis. Versions shown here are those specified in the repository's environment configuration.
+
+- **DIAMOND 2.2.8:** Buchfink, B., Reuter, K., & Drost, H.-G. (2021). Sensitive protein alignments at tree-of-life scale using DIAMOND. *Nature Methods*, 18, 366–368. https://doi.org/10.1038/s41592-021-01101-x
+- **geNomad 1.13.0:** Camargo et al. (2024), cited above. This publication describes both the tool and its marker-based classification framework.
+- **MOB-suite 3.1.9:** Robertson, J., & Nash, J. H. E. (2018). MOB-suite: software tools for clustering, reconstruction and typing of plasmids from draft assemblies. *Microbial Genomics*, 4(8), e000206. https://doi.org/10.1099/mgen.0.000206  
+  Also cite the subsequent update when using its whole-sequence-based plasmid typing and host-range features: Robertson, J., Bessonov, K., Schonfeld, J., & Nash, J. H. E. (2020). Universal whole-sequence-based plasmid typing and its utility to prediction of host range and epidemiological surveillance. *Microbial Genomics*, 6(10), e000435. https://doi.org/10.1099/mgen.0.000435
+- **Platon 1.8:** Schwengers, O., Barth, P., Falgenhauer, L., Hain, T., Chakraborty, T., & Goesmann, A. (2020). Platon: identification and characterization of bacterial plasmid contigs in short-read draft assemblies exploiting protein sequence-based replicon distribution scores. *Microbial Genomics*, 6(10), e000398. https://doi.org/10.1099/mgen.0.000398  
+  Platon's authors also recommend citing the underlying resources used by Platon, where applicable: Carattoli et al. (2014), PlasmidFinder, https://doi.org/10.1128/AAC.02412-14; and Garcillán-Barcia et al. (2020), MOBscan, https://doi.org/10.1007/978-1-4939-9877-7_21.
+- **GTDB-Tk 2.8.0:** Chaumeil, P.-A., Mussig, A. J., Hugenholtz, P., & Parks, D. H. (2022). GTDB-Tk v2: memory friendly classification with the genome taxonomy database. *Bioinformatics*, 38(23), 5315–5316. https://doi.org/10.1093/bioinformatics/btac672. Also cite the GTDB database paper above.
+- **PyHMMER 0.12.3:** Larralde, M., & Zeller, G. (2023). PyHMMER: a Python library binding to HMMER for efficient sequence analysis. *Bioinformatics*, 39(5), btad214. https://doi.org/10.1093/bioinformatics/btad214
+- **Pyrodigal 3.7.1 / Prodigal:** Larralde, M. (2022). Pyrodigal: Python bindings and interface to Prodigal, an efficient method for gene prediction in prokaryotes. *Journal of Open Source Software*, 7(72), 4296. https://doi.org/10.21105/joss.04296  
+  Also cite the original method: Hyatt, D., Chen, G.-L., LoCascio, P. F., et al. (2010). Prodigal: prokaryotic gene recognition and translation initiation site identification. *BMC Bioinformatics*, 11, 119. https://doi.org/10.1186/1471-2105-11-119
+- **Pyrodigal-gv 0.3.2:** cite the geNomad publication above for the virus-specific gene-prediction extensions, in addition to Pyrodigal and Prodigal.
+- **BWA-MEM2 2.3:** Vasimuddin, M., Misra, S., Li, H., & Aluru, S. (2019). Efficient architecture-aware acceleration of BWA-MEM for multicore systems. *2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS)*, 314–324. https://doi.org/10.1109/IPDPS.2019.00041
+- **SAMtools 1.24:** Danecek, P., Bonfield, J. K., Liddle, J., et al. (2021). Twelve years of SAMtools and BCFtools. *GigaScience*, 10(2), giab008. https://doi.org/10.1093/gigascience/giab008
+- **CoverM 0.8.0:** Aroney, S. T. N., Newell, R. J., Nissen, J. N., Camargo, A. P., Tyson, G. W., & Woodcroft, B. J. (2025). CoverM: read alignment statistics for metagenomics. *Bioinformatics*, 41(4), btaf147. https://doi.org/10.1093/bioinformatics/btaf147
+- **kallisto 0.52.0:** Bray, N. L., Pimentel, H., Melsted, P., & Pachter, L. (2016). Near-optimal probabilistic RNA-seq quantification. *Nature Biotechnology*, 34, 525–527. https://doi.org/10.1038/nbt.3519
+- **DendroPy 5.0.13:** Moreno, M. A., Holder, M. T., & Sukumaran, J. (2024). DendroPy 5: a mature Python library for phylogenetic computing. *Journal of Open Source Software*, 9(101), 6943. https://doi.org/10.21105/joss.06943
+- **Biopython:** Cock, P. J. A., Antao, T., Chang, J. T., et al. (2009). Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics*, 25(11), 1422–1423. https://doi.org/10.1093/bioinformatics/btp163
+- **pandas:** McKinney, W. (2010). Data Structures for Statistical Computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61. https://doi.org/10.25080/Majora-92bf1922-00a
 
 ### Methodological background
 
-VirARG-Risk builds on the multidimensional resistome risk-assessment framework described in the following study:
+For the conceptual background of multidimensional resistome risk assessment, see:
 
-> Li, B., Jiang, L., Johnson, T. A., Wang, G., Sun, W., Wei, G., Jiao, S., Gu, J., Tiedje, J. M., & Qian, X. (2025). Global health risks lurking in livestock resistome. *Science Advances, 11*(26), eadt8073. https://doi.org/10.1126/sciadv.adt8073
+> Li, B., Jiang, L., Johnson, T. A., Wang, G., Sun, W., Wei, G., Jiao, S., Gu, J., Tiedje, J. M., & Qian, X. (2025). Global health risks lurking in livestock resistome. *Science Advances*, 11(26), eadt8073. https://doi.org/10.1126/sciadv.adt8073
 
-Cite this article when discussing the methodological background or conceptual framework. Its citation does not replace citations to the VirARG-Risk software or the companion reference database.
+This methodological reference does not replace citations to the specific databases and software tools used.
+
+### Software manuscript status
+
+The VirARG-Risk software manuscript has not yet been published. When citing the implementation itself, identify the repository and the exact version or Git commit used; do not present the software as a published journal article. The repository's `CITATION.cff` file provides machine-readable metadata for citing the software source code.
+
 ## License
 
 The original VirARG-Risk software source code, scripts, and accompanying documentation owned by the copyright holder are distributed under the **VirARG-Risk Non-Commercial Software License, Version 1.0**.
