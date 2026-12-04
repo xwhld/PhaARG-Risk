@@ -9,7 +9,6 @@ import json
 from pathlib import Path
 import pandas as pd
 from loguru import logger
-from .config import DEFAULT_DATABASE, DATABASE_SUBDIRS
 
 def identify_scaffold(input_dir):
     """
@@ -392,8 +391,6 @@ def _locate_pathogen_info(root, risk_config=None):
     candidates = [
         root / "Pathogen_Info.tsv",
         root / "02.characterize" / "Pathogen_Info.tsv",
-        DEFAULT_DATABASE / DATABASE_SUBDIRS["pathogens"] / "Pathogen_Info.tsv",
-        DEFAULT_DATABASE / "Pathogen_Info.tsv",
     ]
     for table in candidates:
         if table.is_file():

@@ -11,7 +11,6 @@ from pathlib import Path
 from typing import Any
 import click
 from loguru import logger
-from .config import DEFAULT_DATABASE
 
 
 PACKAGE_NAME = "VirARG-Risk"
@@ -118,7 +117,7 @@ def main() -> None:
 @click.option("--virus-fasta", type=INPUT_FILE, required=True, help="Viral scaffold FASTA file.")
 @click.option("--host-list", type=INPUT_FILE, required=True, help="Host MAG FASTA path list or two-column TSV.")
 @click.option("--reads-table", type=INPUT_FILE, required=True, help="TSV with SampleID, ForwardRead, ReverseRead.")
-@click.option("--database", type=INPUT_DIR, default=DEFAULT_DATABASE, show_default=True, help="Database root containing ARGs/, geNomad/, GTDB/, Hallmark/, mobileOG/, MOBsuite/, PathogenDB/, Platon/ and VFDB.")
+@click.option("--database", type=INPUT_DIR, required=True, help="Required database root containing ARGs/, geNomad/, GTDB/, Hallmark/, mobileOG/, MOBsuite/, PathogenDB/, Platon/ and VFDB.")
 @click.option("--risk-config", type=INPUT_FILE, help="Optional risk-scoring configuration file.")
 @click.option("--arg-identity", type=click.FloatRange(min=0, max=100), default=60, show_default=True, help="Minimum ARG sequence identity (%).")
 @click.option("--arg-query-cover", type=click.FloatRange(min=0, max=100), default=80, show_default=True, help="Minimum ARG query coverage (%).")
@@ -145,7 +144,7 @@ def prepare(**options: Any) -> None:
 
 @main.command(help="Classify host MAG scaffolds and infer a GTDB-Tk BAC120 phylogenetic tree.")
 @click.option("--input-dir", type=INPUT_DIR, required=True, help="Output directory of the prepare stage.")
-@click.option("--database", type=INPUT_DIR, default=DEFAULT_DATABASE, show_default=True, help="Database root containing ARGs/, geNomad/, GTDB/, Hallmark/, mobileOG/, MOBsuite/, PathogenDB/, Platon/ and VFDB.")
+@click.option("--database", type=INPUT_DIR, required=True, help="Required database root containing ARGs/, geNomad/, GTDB/, Hallmark/, mobileOG/, MOBsuite/, PathogenDB/, Platon/ and VFDB.")
 @click.option("-o", "--outdir", type=OUTPUT_DIR, default=".", show_default=True, help="Genome characterization output directory.")
 @click.option("-t", "--threads", type=THREADS, default=16, show_default=True, help="Total CPU thread budget.")
 @click.option("--task-count", type=TASK_COUNT, default=4, show_default=True, help="Maximum parallel characterization tasks.")
@@ -156,7 +155,7 @@ def characterize(**options: Any) -> None:
 
 @main.command(help="Annotate host and viral ARGs, VFDB, CheckV hallmark and mobileOG genes.")
 @click.option("--input-dir", type=INPUT_DIR, required=True, help="Output directory of the prepare stage (contains FAA and coordinates).")
-@click.option("--database", type=INPUT_DIR, default=DEFAULT_DATABASE, show_default=True, help="Database root containing ARGs/, geNomad/, GTDB/, Hallmark/, mobileOG/, MOBsuite/, PathogenDB/, Platon/ and VFDB.")
+@click.option("--database", type=INPUT_DIR, required=True, help="Required database root containing ARGs/, geNomad/, GTDB/, Hallmark/, mobileOG/, MOBsuite/, PathogenDB/, Platon/ and VFDB.")
 @click.option("--arg-identity", type=click.FloatRange(min=0, max=100), default=60, show_default=True, help="Minimum ARG sequence identity (%).")
 @click.option("--arg-query-cover", type=click.FloatRange(min=0, max=100), default=80, show_default=True, help="Minimum ARG query coverage (%).")
 @click.option("--arg-subject-cover", type=click.FloatRange(min=0, max=100), default=50, show_default=True, help="Minimum ARG subject coverage (%).")

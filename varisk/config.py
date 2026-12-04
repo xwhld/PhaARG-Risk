@@ -10,21 +10,19 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DATABASE = PROJECT_ROOT / "database"
 CONDA_ENVS_DIR = Path(sys.prefix) / "conda-envs"
 
 DATABASE_SUBDIRS = {"args": "ARGs", "hallmark": "Hallmark", "vfdb": "VFDB", "mobileog": "mobileOG", "genomad": "geNomad",
                     "platon": "Platon", "mobsuite": "MOBsuite", "gtdbtk": "GTDB", "pathogens": "PathogenDB"}
 
 
-def resolve_database_paths(database_root=None, required=None):
+def resolve_database_paths(database_root, required=None):
     """Resolve and validate database subdirectories under one database root.
 
     Parameters
     ----------
-    database_root : Path or None, optional
-        Directory directly containing the VirARG-Risk database subdirectories.
-        Defaults to the database directory bundled beside the package.
+    database_root : Path
+        Required directory directly containing the VirARG-Risk database subdirectories.
     required : tuple or list of str or None, optional
         Keys from DATABASE_SUBDIRS that must exist. If omitted, all database
         subdirectories are required.
@@ -39,7 +37,9 @@ def resolve_database_paths(database_root=None, required=None):
     Path.resolve() follows symbolic links. This allows, for example,
     database/GTDB to point to an external GTDB release directory.
     """
-    root = Path(database_root).expanduser() if database_root is not None else DEFAULT_DATABASE
+    if database_root is None:
+        raise ValueError("A database root is required. Please provide it with --database.")
+    root = Path(database_root).expanduser()
     try:
         root = root.resolve(strict=True)
     except FileNotFoundError as exc:
