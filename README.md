@@ -12,6 +12,7 @@
 - [Reference database](#reference-database)
 - [Installation](#installation)
 - [Command-line interface](#command-line-interface)
+- [Citation](#citation)
 - [License](#license)
 
 ## Overview
@@ -422,6 +423,46 @@ For command-specific input requirements, parameter descriptions, and output loca
 VirARG-Risk run --help
 ```
 
+
+## Citation
+
+If you use **VirARG-Risk** in academic research, please cite the software and specify the version used.
+
+### Software
+
+The current repository version is **0.1.0**. Until a versioned software release is archived with its own DOI, use the following repository citation:
+
+> Xu, W. (2026). *VirARG-Risk: A bioinformatics toolkit for multidimensional risk assessment of virus-borne antibiotic resistance genes* (Version 0.1.0) [Computer software]. GitHub. https://github.com/xwhld/VirARG-Risk
+
+BibTeX:
+
+```bibtex
+@software{xu2026virarg_risk,
+  author  = {Xu, Wei},
+  title   = {{VirARG-Risk}: A bioinformatics toolkit for multidimensional risk assessment of virus-borne antibiotic resistance genes},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://github.com/xwhld/VirARG-Risk}
+}
+```
+
+For reproducibility, report the exact software version or Git commit used in your analysis. When a version-specific software DOI becomes available, prefer citing that archived release.
+
+### Reference database
+
+If you use the companion **VirARG-Risk Reference Database v1.0**, cite the database record separately:
+
+> VirARG-Risk Reference Database v1.0. Zenodo. https://doi.org/10.5281/zenodo.24788240
+
+Use the DOI and version corresponding to the database release actually used. The software and reference database are separate research resources and should be cited separately.
+
+### Methodological background
+
+VirARG-Risk builds on the multidimensional resistome risk-assessment framework described in the following study:
+
+> Li, B., Jiang, L., Johnson, T. A., Wang, G., Sun, W., Wei, G., Jiao, S., Gu, J., Tiedje, J. M., & Qian, X. (2025). Global health risks lurking in livestock resistome. *Science Advances, 11*(26), eadt8073. https://doi.org/10.1126/sciadv.adt8073
+
+Cite this article when discussing the methodological background or conceptual framework. Its citation does not replace citations to the VirARG-Risk software or the companion reference database.
 ## License
 
 The original VirARG-Risk software source code, scripts, and accompanying documentation owned by the copyright holder are distributed under the **VirARG-Risk Non-Commercial Software License, Version 1.0**.
