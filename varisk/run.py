@@ -6,7 +6,7 @@ from pathlib import Path
 from . import pipeline
 
 
-def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, database: Path | None = None, genomad_db: Path | None = None, gtdbtk_db: Path | None = None, risk_config: Path | None = None, threads: int = 16, task_count: int = 4, tmpdir: Path | None = None, arg_identity: float = 60, arg_query_cover: float = 80, arg_subject_cover: float = 50) -> None:
+def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, database: Path | None = None, risk_config: Path | None = None, threads: int = 16, task_count: int = 4, tmpdir: Path | None = None, arg_identity: float = 60, arg_query_cover: float = 80, arg_subject_cover: float = 50) -> None:
     """Run all six pipeline stages via the existing workflow orchestrator.
 
     Parameters
@@ -21,10 +21,6 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
         Root directory for the six-stage analysis results.
     database : Path or None, optional
         Root directory for reference databases.
-    genomad_db : Path or None, optional
-        External geNomad database location.
-    gtdbtk_db : Path or None, optional
-        External GTDB-Tk database location.
     risk_config : Path or None, optional
         Optional pathogen information or risk configuration file.
     threads : int, optional
@@ -45,7 +41,7 @@ def run(virus_fasta: Path, host_list: Path, reads_table: Path, outdir: Path, dat
     None
         Writes the six stage outputs in their respective directories.
     """
-    pipeline.run(virus_fasta=virus_fasta, host_list=host_list, reads_table=reads_table, outdir=outdir, database=database, genomad_db=genomad_db, gtdbtk_db=gtdbtk_db, risk_config=risk_config, threads=threads, task_count=task_count, tmpdir=tmpdir, arg_identity=arg_identity, arg_query_cover=arg_query_cover, arg_subject_cover=arg_subject_cover)
+    pipeline.run(virus_fasta=virus_fasta, host_list=host_list, reads_table=reads_table, outdir=outdir, database=database, risk_config=risk_config, threads=threads, task_count=task_count, tmpdir=tmpdir, arg_identity=arg_identity, arg_query_cover=arg_query_cover, arg_subject_cover=arg_subject_cover)
 
 
 if __name__ == "__main__":
