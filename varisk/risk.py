@@ -148,11 +148,11 @@ def calculate_mobility(input_dir, scaffolds, outdir=None):
     host_count = host_args.groupby(["Type", "Subtype"]).size().reset_index(name="Host_Count")
     mobility = mobility.merge(host_count, on=["Type", "Subtype"], how="left")
     mobility["Host_Count"] = mobility["Host_Count"].fillna(0).astype(int)
-    # Compute M2 only when the same Type-Subtype occurs on host chromosomes.
-    # This shared-subtype rule is an additional user requirement beyond V/(V+CHR).
+    # Calculate the viral fraction among detections in viral and non-plasmid chromosome-like host sequences.
+    total_count = mobility["V_Count"] + mobility["Host_Count"]
     mobility["M2"] = (
-        mobility["V_Count"] / (mobility["V_Count"] + mobility["Host_Count"])
-    ).where(mobility["Host_Count"] > 0, 0.0)
+        mobility["V_Count"] / total_count.where(total_count > 0)
+    ).fillna(0.0)
 
     # Calculate final mobility scores.
     mobility["M"] = mobility["M1"] + mobility["M2"]
