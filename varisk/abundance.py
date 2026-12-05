@@ -5,14 +5,29 @@
 # @Time    : 2026/10/25
 # @Software: PyCharm
 from __future__ import annotations
-import shutil, subprocess, sys
+import os, shlex, shutil, subprocess, sys
 from pathlib import Path
 import pandas as pd
 from loguru import logger
 from .config import submit_task
 
 
-def prepare_indices(input_dir, outdir, threads=16, arg_fasta=None):
+def _resolve_executable(name: str) -> str:
+    """Return the absolute path of a required external executable.
+
+    Resolving executables in the parent process avoids relying on PATH lookup
+    inside Bash pipelines and multiprocessing workers.
+    """
+    executable = shutil.which(name)
+    if executable is None:
+        raise FileNotFoundError(
+            f"Required executable '{name}' was not found on PATH. "
+            "Activate the PhaARG-Risk Conda environment and verify the installation."
+        )
+    return str(Path(executable).expanduser().resolve())
+
+
+def prepare_indices(input_dir, outdir, threads=16, arg_fasta=None, tool_paths=None):
     """
     Build shared BWA-MEM2 and Kallisto indices for the abundance stage.
 
@@ -38,14 +53,20 @@ def prepare_indices(input_dir, outdir, threads=16, arg_fasta=None):
     index_dir = outdir / "Index"
     index_dir.mkdir(parents=True, exist_ok=True)
 
+    tool_paths = tool_paths or {
+        "bwa-mem2": _resolve_executable("bwa-mem2"),
+        "kallisto": _resolve_executable("kallisto"),
+    }
+    process_env = os.environ.copy()
+
     viral_fasta = prepare_dir / "Virous_scaffold_seq.fna"
     host_cds = prepare_dir / "Host_genomes_nucleotide.fnn"
     viral_cds = prepare_dir / "Virous_scaffold_nucleotide.fnn"
 
     # Build viral scaffold BWA-MEM2 index.
     bwa_index = index_dir / "Virous_scaffold_seq"
-    bwa_command = ["bwa-mem2", "index", "-p", str(bwa_index), str(viral_fasta)]
-    command_run = subprocess.Popen(bwa_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", bufsize=1)
+    bwa_command = [tool_paths["bwa-mem2"], "index", "-p", str(bwa_index), str(viral_fasta)]
+    command_run = subprocess.Popen(bwa_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", bufsize=1, env=process_env)
 
     for line in command_run.stdout:
         logger.info(line.rstrip())
@@ -67,8 +88,8 @@ def prepare_indices(input_dir, outdir, threads=16, arg_fasta=None):
 
     # Build Kallisto index.
     kallisto_index = index_dir / "ToTal_scaffold_nucleotide.idx"
-    kallisto_command = ["kallisto", "index", "-i", str(kallisto_index), "-t", str(threads), str(combined_fasta)]
-    command_run = subprocess.Popen(kallisto_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", bufsize=1)
+    kallisto_command = [tool_paths["kallisto"], "index", "-i", str(kallisto_index), "-t", str(threads), str(combined_fasta)]
+    command_run = subprocess.Popen(kallisto_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", bufsize=1, env=process_env)
 
     for line in command_run.stdout:
         logger.info(line.rstrip())
@@ -83,7 +104,7 @@ def prepare_indices(input_dir, outdir, threads=16, arg_fasta=None):
     return {"bwa_index": bwa_index, "kallisto_index": kallisto_index}
 
 
-def create_commands(samples, outdir, bwa_index, kallisto_index, threads):
+def create_commands(samples, outdir, bwa_index, kallisto_index, threads, tool_paths=None):
     """
     Create BWA-MEM2, SAMtools, CoverM and Kallisto commands for paired-end samples.
 
@@ -107,6 +128,11 @@ def create_commands(samples, outdir, bwa_index, kallisto_index, threads):
     """
     outdir = Path(outdir)
     command_dict = {}
+    tool_paths = tool_paths or {
+        name: _resolve_executable(name)
+        for name in ("bash", "bwa-mem2", "samtools", "coverm", "kallisto")
+    }
+    process_env = os.environ.copy()
 
     for sample, reads1, reads2 in samples:
         sample = str(sample)
@@ -120,22 +146,33 @@ def create_commands(samples, outdir, bwa_index, kallisto_index, threads):
         coverm_result = coverm_out / f"{sample}_coverm.tsv"
 
         # Build BWA-MEM2 and SAMtools pipeline.
-        bwa_command = ["bash", "-o", "pipefail", "-c", 'bwa-mem2 mem -t "$1" -v 2 -M -R "$2" "$3" "$4" "$5" | samtools view -@ "$1" -b -f 1 -F 12 - | samtools sort -@ "$1" -o "$6" -', "bash", str(threads), f"@RG\\tID:{sample}\\tSM:{sample}\\tPL:ILLUMINA\\tLB:lib", str(bwa_index), str(reads1), str(reads2), str(bam_file)]
+        bwa_pipeline = (
+            f'{shlex.quote(tool_paths["bwa-mem2"])} mem -t "$1" -v 2 -M -R "$2" "$3" "$4" "$5" '
+            f'| {shlex.quote(tool_paths["samtools"])} view -@ "$1" -b -f 1 -F 12 - '
+            f'| {shlex.quote(tool_paths["samtools"])} sort -@ "$1" -o "$6" -'
+        )
+        bwa_command = [
+            tool_paths["bash"], "-o", "pipefail", "-c", bwa_pipeline,
+            "bash", str(threads),
+            f"@RG\\tID:{sample}\\tSM:{sample}\\tPL:ILLUMINA\\tLB:lib",
+            str(bwa_index), str(reads1), str(reads2), str(bam_file)
+        ]
 
         # Build BAM index command.
-        index_command = ["samtools", "index", "-@", str(threads), str(bam_file)]
+        index_command = [tool_paths["samtools"], "index", "-@", str(threads), str(bam_file)]
 
         # Build CoverM command.
-        coverm_command = ["coverm", "contig", "-b", str(bam_file), "-m", "count", "tpm", "-o", str(coverm_result), "--quiet", "--threads", str(threads)]
+        coverm_command = [tool_paths["coverm"], "contig", "-b", str(bam_file), "-m", "count", "tpm", "-o", str(coverm_result), "--quiet", "--threads", str(threads)]
 
         # Build Kallisto command.
-        kallisto_command = ["kallisto", "quant", "-i", str(kallisto_index), "-o", str(kallisto_out), "-t", str(threads), "--plaintext", str(reads1), str(reads2)]
+        kallisto_command = [tool_paths["kallisto"], "quant", "-i", str(kallisto_index), "-o", str(kallisto_out), "-t", str(threads), "--plaintext", str(reads1), str(reads2)]
 
         # Store commands and output information.
         command_dict[sample] = {"sample": sample, "coverm_out": coverm_out, "kallisto_out": kallisto_out, "bam_file": bam_file,
                                 "coverm_result": coverm_result, "kallisto_result": kallisto_out / f"{sample}_kallisto.tsv",
                                 "bwa_command": bwa_command, "index_command": index_command,
-                                "coverm_command": coverm_command, "kallisto_command": kallisto_command}
+                                "coverm_command": coverm_command, "kallisto_command": kallisto_command,
+                                "env": process_env}
 
     return command_dict
 
@@ -176,7 +213,7 @@ def execute_command(task_info):
     try:
         for tools, command_list in commands:
             logger.info(f"[{tools}][{sample}] Running command: {' '.join(command_list)}")
-            command_run = subprocess.Popen(command_list, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", bufsize=1)
+            command_run = subprocess.Popen(command_list, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", bufsize=1, env=task_info["env"])
 
             for line in command_run.stdout:
                 logger.info(f"[{tools}][{sample}] {line.rstrip()}")
@@ -290,15 +327,24 @@ def run(input_dir, outdir, reads_table=None, reads1=None, reads2=None, sample_id
     if not samples or threads < 1 or task_count < 1:
         raise ValueError("Invalid samples or thread parameters.")
 
+    # Resolve every required executable before starting expensive analysis.
+    # Absolute paths are passed to all workers and Bash pipeline commands.
+    tool_names = ("bash", "bwa-mem2", "samtools", "coverm", "kallisto")
+    tool_paths = {name: _resolve_executable(name) for name in tool_names}
+    logger.info(
+        "Resolved abundance executables: "
+        + "; ".join(f"{name}={path}" for name, path in tool_paths.items())
+    )
+
     # Build BWA-MEM2 and Kallisto indices.
-    indices = prepare_indices(input_dir, outdir, threads=threads)
+    indices = prepare_indices(input_dir, outdir, threads=threads, tool_paths=tool_paths)
 
     # Allocate CPU threads across parallel tasks.
     workers = min(threads, task_count, len(samples))
     worker_threads = max(1, threads // workers)
 
     # Create abundance commands.
-    command_dict = create_commands(samples, outdir, indices["bwa_index"], indices["kallisto_index"], worker_threads)
+    command_dict = create_commands(samples, outdir, indices["bwa_index"], indices["kallisto_index"], worker_threads, tool_paths=tool_paths)
 
     # Execute abundance tasks in parallel.
     result_list = submit_task(execute_command, command_dict, workers)
