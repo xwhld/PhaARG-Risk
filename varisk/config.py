@@ -74,7 +74,7 @@ def resolve_database_paths(database_root, required=None):
 EXTERNAL_TOOLS = {"genomad": (CONDA_ENVS_DIR / "VirARG-geNomad", "genomad"),
                   "platon": (CONDA_ENVS_DIR / "VirARG-Platon", "platon"),
                   "mobsuite": (CONDA_ENVS_DIR / "VirARG-MOBsuite", "mob_recon"),
-                  "gtdbtk": (CONDA_ENVS_DIR / "VirARG-GTDBTk", "gtdbtk")}
+                  "gtdbtk": (CONDA_ENVS_DIR / "PhaARG-GTDBTk", "gtdbtk")}
 
 def submit_task(execute_command, command_dict: dict, task_count: int) -> list:
     """

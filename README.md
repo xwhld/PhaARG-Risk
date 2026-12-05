@@ -205,7 +205,7 @@ The script automatically creates and configures the following isolated Conda env
 | Conda environment | Software  | Version |
 | ----------------- | --------- | ------- |
 | `VirARG-geNomad`  | geNomad   | 1.13.0  |
-| `VirARG-GTDBTk`   | GTDB-Tk   | 2.8.0   |
+| `PhaARG-GTDBTk`   | GTDB-Tk   | 2.8.0   |
 | `VirARG-MOBsuite` | MOB-suite | 3.1.9   |
 | `VirARG-Platon`   | Platon    | 1.8     |
 
@@ -225,7 +225,7 @@ Alternatively, users can create the four environments individually using the fol
 ```bash
 ENV_DIR="$CONDA_PREFIX/conda-envs"
 conda create -y -p "$ENV_DIR/VirARG-geNomad" -c conda-forge -c bioconda --strict-channel-priority genomad=1.13.0
-conda create -y -p "$ENV_DIR/VirARG-GTDBTk" -c conda-forge -c bioconda --strict-channel-priority gtdbtk=2.8.0
+conda create -y -p "$ENV_DIR/PhaARG-GTDBTk" -c conda-forge -c bioconda --strict-channel-priority gtdbtk=2.8.0
 conda create -y -p "$ENV_DIR/VirARG-MOBsuite" -c conda-forge -c bioconda --strict-channel-priority mob_suite=3.1.9
 conda create -y -p "$ENV_DIR/VirARG-Platon" -c conda-forge -c bioconda --strict-channel-priority platon=1.8
 ```
@@ -249,7 +249,7 @@ All four isolated environments are installed under the main environment prefix:
 $CONDA_PREFIX/
 └── conda-envs/
     ├── VirARG-geNomad/
-    ├── VirARG-GTDBTk/
+    ├── PhaARG-GTDBTk/
     ├── VirARG-MOBsuite/
     └── VirARG-Platon/
 ```
