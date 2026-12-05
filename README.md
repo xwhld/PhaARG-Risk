@@ -9,8 +9,8 @@
 - [Overview](#overview)
 - [Risk assessment framework](#risk-assessment-framework)
 - [Analytical workflow](#analytical-workflow)
-- [Reference database](#reference-database)
 - [Installation](#installation)
+- [Reference database](#reference-database)
 - [Command-line interface](#command-line-interface)
 - [Citation](#citation)
 - [License](#license)
@@ -123,106 +123,6 @@ PhaARG-Risk consists of six analytical modules coordinated through a unified com
 | abundance | Quantify viral scaffold and CDS abundance across paired-end read samples. | BWA-MEM2, SAMtools, CoverM, Kallisto |
 | risk | Calculate multidimensional ARG risk scores and abundance-weighted sample and viral scaffold risks. | PhaARG-Risk |
 | report | Consolidate results, restore sequence identifiers, and generate English and Chinese HTML reports. | PhaARG-Risk |
-
-## Reference database
-
-The companion **VirARG-Risk Reference Database v1.0** is available from Zenodo:
-
-> **Naming note:** The Zenodo record and archive were originally published under the name **VirARG-Risk Reference Database v1.0**. Their title and filenames are retained unchanged to preserve download, checksum, and citation compatibility.
-
-- **DOI:** [10.5281/zenodo.24788240](https://doi.org/10.5281/zenodo.24788240)
-- **Zenodo record:** [VirARG-Risk Reference Database v1.0](https://zenodo.org/records/24788240)
-- **Archive:** `VirARG-Risk_DB_v1.0.tar.gz` (approximately 4.41 GB).
-
-### Download and verify
-
-Download both the database archive and its SHA256 checksum file, `VirARG-Risk_DB_v1.0.tar.gz.sha256`, from the Zenodo record. Place the two files in the same directory and verify the archive before extraction:
-
-```bash
-sha256sum -c VirARG-Risk_DB_v1.0.tar.gz.sha256
-```
-
-The expected result is:
-
-```text
-VirARG-Risk_DB_v1.0.tar.gz: OK
-```
-
-Do not use the archive if checksum verification fails. Download it again and repeat the check.
-
-### Extract the database
-
-Choose a persistent storage location with sufficient free disk space. For example:
-
-```bash
-mkdir -p /data/PhaARG-Risk
-tar -xzf VirARG-Risk_DB_v1.0.tar.gz -C /data/PhaARG-Risk
-```
-
-After extraction, inspect the directory structure:
-
-```bash
-find /data/PhaARG-Risk -maxdepth 2 -type d | sort
-```
-
-**Important:** Set the database path to the directory that directly contains the database subdirectories listed below. If the archive creates an additional top-level directory, use that inner directory as the database root.
-
-### Expected database directory structure
-
-PhaARG-Risk uses the following directory names under the database root:
-
-```text
-database/
-├── ARGs/
-│   ├── ARGs_Seq.dmnd
-│   └── ARGs_info.tsv
-├── Hallmark/
-│   ├── checkv_hmms.hmm
-│   └── checkv_hmms.tsv
-├── VFDB/
-│   ├── VFDB_setA_Seq.dmnd
-│   └── VFDB_setA_Info.tsv
-├── mobileOG/
-│   ├── mobileOG_Seq.dmnd
-│   └── mobileOG_Info.tsv
-├── geNomad/
-├── Platon/
-├── MOBsuite/
-├── GTDB/
-└── PathogenDB/
-    ├── Pathogen_Info.tsv
-    └── pathogen reference genome FASTA files
-```
-
-The directory names and key filenames are used by the current PhaARG-Risk implementation. Do not rename these directories or required files. The PathogenDB directory should contain the reference genome FASTA files used by the workflow. The `GTDB/` entry may be a symbolic link to an external GTDB-Tk release directory (for example, `release232`); PhaARG-Risk resolves the link automatically and uses its target as `GTDBTK_DATA_PATH`.
-
-### Configure the database path
-
-The `--database` option specifies the database root directory. We recommend supplying this option explicitly, especially when the database is stored outside the software installation directory.
-
-For example:
-
-```bash
-DATABASE_ROOT="/data/PhaARG-Risk/database_root"
-```
-
-Use the actual directory that directly contains `ARGs/`, `Hallmark/`, `VFDB/`, `mobileOG/`, `geNomad/`, `Platon/`, `MOBsuite/`, `GTDB/`, and `PathogenDB/`. If GTDB-Tk is installed in an external release directory, create `GTDB/` as a symbolic link to that release, for example:
-
-```bash
-ln -s /mnt/sdb/share/database/Tools/GTDB/release232 "$DATABASE_ROOT/GTDB"
-```
-
-Only the `--database` option is needed. PhaARG-Risk automatically locates geNomad under `geNomad/` and GTDB-Tk under `GTDB/` inside the supplied database root. Separate `--genomad-db` and `--gtdbtk-db` options are no longer supported.
-
-### Database version and licensing information
-
-The Zenodo record includes:
-
-- `database_versions.tsv`: database source and version information.
-- `THIRD_PARTY_LICENSES.txt`: third-party attribution and license notices.
-- `VirARG-Risk_DB_v1.0.tar.gz.sha256`: archive integrity checksum.
-
-Review the version and licensing documents before using or redistributing database materials. The PhaARG-Risk software license does not replace or override the original licenses or terms of third-party databases and reference data.
 
 ## Installation
 
@@ -356,11 +256,111 @@ $CONDA_PREFIX/
 
 PhaARG-Risk automatically invokes the external tools from these environments. Users do not need to activate them individually during analysis.
 
-### Step 4. Prepare reference databases
+After completing the software installation, proceed to the [Reference database](#reference-database) section to download, verify, extract, and configure the reference databases.
 
-Follow the [Reference database](#reference-database) instructions to download, verify, and extract the database package.
+**Note:** The automatic environment setup script installs the isolated software environments but does not download or install the reference database package. Database preparation is performed separately.
 
-Before analysis, confirm that the database root contains the required subdirectories and files. Then provide this directory with the `--database` option when running PhaARG-Risk. For example:
+## Reference database
+
+The companion **VirARG-Risk Reference Database v1.0** is available from Zenodo:
+
+> **Naming note:** The Zenodo record and archive were originally published under the name **VirARG-Risk Reference Database v1.0**. Their title and filenames are retained unchanged to preserve download, checksum, and citation compatibility.
+
+- **DOI:** [10.5281/zenodo.24788240](https://doi.org/10.5281/zenodo.24788240)
+- **Zenodo record:** [VirARG-Risk Reference Database v1.0](https://zenodo.org/records/24788240)
+- **Archive:** `VirARG-Risk_DB_v1.0.tar.gz` (approximately 4.41 GB).
+
+### Download and verify
+
+Download both the database archive and its SHA256 checksum file, `VirARG-Risk_DB_v1.0.tar.gz.sha256`, from the Zenodo record. Place the two files in the same directory and verify the archive before extraction:
+
+```bash
+sha256sum -c VirARG-Risk_DB_v1.0.tar.gz.sha256
+```
+
+The expected result is:
+
+```text
+VirARG-Risk_DB_v1.0.tar.gz: OK
+```
+
+Do not use the archive if checksum verification fails. Download it again and repeat the check.
+
+### Extract the database
+
+Choose a persistent storage location with sufficient free disk space. For example:
+
+```bash
+mkdir -p /data/PhaARG-Risk
+tar -xzf VirARG-Risk_DB_v1.0.tar.gz -C /data/PhaARG-Risk
+```
+
+After extraction, inspect the directory structure:
+
+```bash
+find /data/PhaARG-Risk -maxdepth 2 -type d | sort
+```
+
+**Important:** Set the database path to the directory that directly contains the database subdirectories listed below. If the archive creates an additional top-level directory, use that inner directory as the database root.
+
+### Expected database directory structure
+
+PhaARG-Risk uses the following directory names under the database root:
+
+```text
+database/
+├── ARGs/
+│   ├── ARGs_Seq.dmnd
+│   └── ARGs_info.tsv
+├── Hallmark/
+│   ├── checkv_hmms.hmm
+│   └── checkv_hmms.tsv
+├── VFDB/
+│   ├── VFDB_setA_Seq.dmnd
+│   └── VFDB_setA_Info.tsv
+├── mobileOG/
+│   ├── mobileOG_Seq.dmnd
+│   └── mobileOG_Info.tsv
+├── geNomad/
+├── Platon/
+├── MOBsuite/
+├── GTDB/
+└── PathogenDB/
+    ├── Pathogen_Info.tsv
+    └── pathogen reference genome FASTA files
+```
+
+The directory names and key filenames are used by the current PhaARG-Risk implementation. Do not rename these directories or required files. The PathogenDB directory should contain the reference genome FASTA files used by the workflow. The `GTDB/` entry may be a symbolic link to an external GTDB-Tk release directory (for example, `release232`); PhaARG-Risk resolves the link automatically and uses its target as `GTDBTK_DATA_PATH`.
+
+### Configure the database path
+
+The `--database` option specifies the database root directory. We recommend supplying this option explicitly, especially when the database is stored outside the software installation directory.
+
+For example:
+
+```bash
+DATABASE_ROOT="/data/PhaARG-Risk/database_root"
+```
+
+Use the actual directory that directly contains `ARGs/`, `Hallmark/`, `VFDB/`, `mobileOG/`, `geNomad/`, `Platon/`, `MOBsuite/`, `GTDB/`, and `PathogenDB/`. If GTDB-Tk is installed in an external release directory, create `GTDB/` as a symbolic link to that release, for example:
+
+```bash
+ln -s /mnt/sdb/share/database/Tools/GTDB/release232 "$DATABASE_ROOT/GTDB"
+```
+
+Only the `--database` option is needed. PhaARG-Risk automatically locates geNomad under `geNomad/` and GTDB-Tk under `GTDB/` inside the supplied database root. Separate `--genomad-db` and `--gtdbtk-db` options are no longer supported.
+
+### Prepare the database for analysis
+
+After downloading and extracting the reference database package, confirm that the database root contains all required subdirectories and files.
+
+Set the database root directory:
+
+```bash
+DATABASE_ROOT="/data/PhaARG-Risk/database_root"
+```
+
+Run the complete analytical workflow:
 
 ```bash
 PhaARG-Risk run \
@@ -373,7 +373,19 @@ PhaARG-Risk run \
   --task-count 4
 ```
 
-The automatic environment setup script installs the isolated software environments; it does **not** download or install the reference database package. Database download and extraction are separate steps.
+**Important:** The `--database` parameter is mandatory. PhaARG-Risk does not provide a default database path. Users must explicitly specify the database root directory when running the workflow.
+
+PhaARG-Risk automatically identifies the required reference databases within the specified directory. Separate database paths for geNomad and GTDB-Tk are not required.
+
+### Database version and licensing information
+
+The Zenodo record includes:
+
+- `database_versions.tsv`: database source and version information.
+- `THIRD_PARTY_LICENSES.txt`: third-party attribution and license notices.
+- `VirARG-Risk_DB_v1.0.tar.gz.sha256`: archive integrity checksum.
+
+Review the version and licensing documents before using or redistributing database materials. The PhaARG-Risk software license does not replace or override the original licenses or terms of third-party databases and reference data.
 
 ## Command-line interface
 
