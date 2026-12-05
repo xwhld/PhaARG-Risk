@@ -10,7 +10,7 @@ import json, os, shutil, subprocess, sys
 from pathlib import Path
 from loguru import logger
 
-TOOLS = (("VirARG-geNomad", "genomad=1.13.0", "genomad"), ("PhaARG-GTDBTk", "gtdbtk=2.8.0", "gtdbtk"), ("VirARG-MOBsuite", "mob_suite=3.1.9", "mob_recon"), ("VirARG-Platon", "platon=1.8", "platon"))
+TOOLS = (("PhaARG-geNomad", "genomad=1.13.0", "genomad"), ("PhaARG-GTDBTk", "gtdbtk=2.8.0", "gtdbtk"), ("PhaARG-MOBsuite", "mob_suite=3.1.9", "mob_recon"), ("PhaARG-Platon", "platon=1.8", "platon"))
 CHANNELS = ("-c", "conda-forge", "-c", "bioconda", "--strict-channel-priority")
 MOBSUITE_DEPS = ("python=3.11", "pip", "numpy>=1.11.1,<1.23.5", "pandas>=0.22,<=1.5.3", "pytables", "biopython>=1.8,<2", "pycurl>=7.43.0", "scipy>=1.1.0", "ete3>=3.1.3", "six", "blast>=2.9.0,<2.16.0", "mash>=2.0", "libsqlite<3.49")
 
@@ -74,7 +74,7 @@ def install_tool(conda: str, env_dir: Path, name: str, package: str, executable:
 
 def install_mobsuite(conda: str, env_dir: Path) -> None:
     """Install MOB-suite with Conda first and use Conda dependencies plus pip as fallback."""
-    name, package, executable = ("VirARG-MOBsuite", "mob_suite=3.1.9", "mob_recon")
+    name, package, executable = ("PhaARG-MOBsuite", "mob_suite=3.1.9", "mob_recon")
     prefix = env_dir / name
 
     if prefix.exists():
@@ -122,7 +122,7 @@ def main() -> int:
         env_dir.mkdir(parents=True, exist_ok=True)
         for index, (name, package, executable) in enumerate(TOOLS, start=1):
             logger.info(f"[{index}/{len(TOOLS)}] {name}")
-            if name == "VirARG-MOBsuite":
+            if name == "PhaARG-MOBsuite":
                 install_mobsuite(conda, env_dir)
             else:
                 install_tool(conda, env_dir, name, package, executable)

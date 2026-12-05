@@ -204,10 +204,10 @@ The script automatically creates and configures the following isolated Conda env
 
 | Conda environment | Software  | Version |
 | ----------------- | --------- | ------- |
-| `VirARG-geNomad`  | geNomad   | 1.13.0  |
+| `PhaARG-geNomad`  | geNomad   | 1.13.0  |
 | `PhaARG-GTDBTk`   | GTDB-Tk   | 2.8.0   |
-| `VirARG-MOBsuite` | MOB-suite | 3.1.9   |
-| `VirARG-Platon`   | Platon    | 1.8     |
+| `PhaARG-MOBsuite` | MOB-suite | 3.1.9   |
+| `PhaARG-Platon`   | Platon    | 1.8     |
 
 The installation script provides the following features:
 
@@ -224,10 +224,10 @@ Alternatively, users can create the four environments individually using the fol
 
 ```bash
 ENV_DIR="$CONDA_PREFIX/conda-envs"
-conda create -y -p "$ENV_DIR/VirARG-geNomad" -c conda-forge -c bioconda --strict-channel-priority genomad=1.13.0
+conda create -y -p "$ENV_DIR/PhaARG-geNomad" -c conda-forge -c bioconda --strict-channel-priority genomad=1.13.0
 conda create -y -p "$ENV_DIR/PhaARG-GTDBTk" -c conda-forge -c bioconda --strict-channel-priority gtdbtk=2.8.0
-conda create -y -p "$ENV_DIR/VirARG-MOBsuite" -c conda-forge -c bioconda --strict-channel-priority mob_suite=3.1.9
-conda create -y -p "$ENV_DIR/VirARG-Platon" -c conda-forge -c bioconda --strict-channel-priority platon=1.8
+conda create -y -p "$ENV_DIR/PhaARG-MOBsuite" -c conda-forge -c bioconda --strict-channel-priority mob_suite=3.1.9
+conda create -y -p "$ENV_DIR/PhaARG-Platon" -c conda-forge -c bioconda --strict-channel-priority platon=1.8
 ```
 
 **Note: MOB-suite installation**
@@ -237,8 +237,8 @@ When installing MOB-suite directly through Conda, its post-installation process 
 If the standard Conda installation fails, use the following alternative method. This approach installs MOB-suite dependencies using Conda and the MOB-suite package using pip, avoiding automatic database initialization during installation.
 
 ```bash
-conda create -y -p "$ENV_DIR/VirARG-MOBsuite" -c conda-forge -c bioconda --strict-channel-priority --solver libmamba python=3.11 pip "numpy>=1.11.1,<1.23.5" "pandas>=0.22,<=1.5.3" pytables "biopython>=1.8,<2" "pycurl>=7.43.0" "scipy>=1.1.0" "ete3>=3.1.3" six "blast>=2.9.0,<2.16.0" "mash>=2.0" "libsqlite<3.49"
-conda run -p "$ENV_DIR/VirARG-MOBsuite" python -m pip install --no-deps mob-suite==3.1.9
+conda create -y -p "$ENV_DIR/PhaARG-MOBsuite" -c conda-forge -c bioconda --strict-channel-priority --solver libmamba python=3.11 pip "numpy>=1.11.1,<1.23.5" "pandas>=0.22,<=1.5.3" pytables "biopython>=1.8,<2" "pycurl>=7.43.0" "scipy>=1.1.0" "ete3>=3.1.3" six "blast>=2.9.0,<2.16.0" "mash>=2.0" "libsqlite<3.49"
+conda run -p "$ENV_DIR/PhaARG-MOBsuite" python -m pip install --no-deps mob-suite==3.1.9
 ```
 
 #### Environment directory structure
@@ -248,10 +248,10 @@ All four isolated environments are installed under the main environment prefix:
 ```
 $CONDA_PREFIX/
 └── conda-envs/
-    ├── VirARG-geNomad/
+    ├── PhaARG-geNomad/
     ├── PhaARG-GTDBTk/
-    ├── VirARG-MOBsuite/
-    └── VirARG-Platon/
+    ├── PhaARG-MOBsuite/
+    └── PhaARG-Platon/
 ```
 
 PhaARG-Risk automatically invokes the external tools from these environments. Users do not need to activate them individually during analysis.
