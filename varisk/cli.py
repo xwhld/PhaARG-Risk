@@ -178,7 +178,7 @@ def abundance(**options: Any) -> None:
 
 @main.command(help="Score ARG, viral and sample risks using M, C and H.")
 @click.option("--input-dir", type=INPUT_DIR, required=True, help="Root directory containing preceding stage outputs.")
-@click.option("--database", type=INPUT_DIR, required=True, help="Required database root containing PathogenDB/Pathogen_Info.tsv.")
+@click.option("--database", type=INPUT_DIR, default="/mnt/sdb/share/database/Tools/VirARG-Risk/database", show_default=True, help="Database root containing PathogenDB/Pathogen_Info.tsv.")
 @click.option("-o", "--outdir", type=OUTPUT_DIR, default=".", show_default=True, help="Risk assessment output directory.")
 def risk(**options: Any) -> None:
     """Evaluate ARG, virus and sample risk scores."""
