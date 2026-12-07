@@ -441,7 +441,7 @@ PhaARG-Risk run \
   --task-count 4
 ```
 
-#### Input File Formats
+### Input File Formats
 
 The complete PhaARG-Risk workflow requires three input files: a viral scaffold FASTA file, a host genome list, and a paired-end sequencing read table.
 
@@ -488,7 +488,7 @@ Sample_2    /path/to/Sample_2_R1.fastq.gz    /path/to/Sample_2_R2.fastq.gz
 Sample_3    /path/to/Sample_3_R1.fastq.gz    /path/to/Sample_3_R2.fastq.gz
 ```
 
-#### Command-line Parameters
+### Command-line Parameters
 
 The complete workflow supports the following command-line parameters:
 
@@ -514,7 +514,7 @@ The complete workflow supports the following command-line parameters:
 - --outdir specifies the root directory for all six analytical stages.
 - --tmpdir can be used to specify an alternative temporary working directory when needed.
 
-#### Output Directory Structure
+### Output Directory Structure
 
 After successful execution, PhaARG-Risk automatically organizes the results into six numbered directories under the specified output directory.
 
@@ -575,7 +575,7 @@ The main outputs of each stage are summarized below:
 
 **Important:** The six numbered directories correspond to the individual analytical stages. Do not rename these directories when running downstream modules independently, as subsequent stages use these directory names to locate intermediate results.
 
-#### Running Individual Modules
+### Running Individual Modules
 
 In addition to the complete run command, PhaARG-Risk supports independent execution of individual analytical modules. Users can run specific modules or rerun selected stages without repeating the entire workflow. Modules should be executed according to their data dependencies.
 
@@ -635,7 +635,7 @@ PhaARG-Risk report \
 
 All module-specific output directories should be specified explicitly using --outdir to maintain the expected workflow directory structure.
 
-#### Getting Command-line Help
+### Getting Command-line Help
 
 PhaARG-Risk provides built-in help information for the main command and individual analytical modules. Use the following commands to view available options and check the installed software version.
 
@@ -658,6 +658,113 @@ PhaARG-Risk report --help
 # Display the installed software version
 PhaARG-Risk --version
 ```
+
+## Example Analysis
+
+This section demonstrates how to perform an integrated PhaARG-Risk analysis using the example dataset provided in the repository. The example includes viral scaffold sequences, host genome assemblies, and metagenomic sequencing data.
+
+### Example Dataset
+
+The example input files are provided in the example/ directory of the PhaARG-Risk repository:
+
+```shell
+example/
+├── demo_virous.fna
+├── demo_host.tsv
+└── demo_sample.tsv
+```
+
+The three files are described below:
+
+| File            | Description                   | Contents                            | Data Source                      |
+| --------------- | ----------------------------- | ----------------------------------- | -------------------------------- |
+| demo_virous.fna | Viral scaffold FASTA file     | 50 viral nucleotide sequences       | Provided in the repository       |
+| demo_host.tsv   | Host genome accession list    | 29 NCBI GCA/GCF assembly accessions | NCBI Assembly Database           |
+| demo_sample.tsv | Sequencing run accession list | 10 NCBI SRR accessions              | NCBI Sequence Read Archive (SRA) |
+
+The viral FASTA file contains 50 sequences (Virous_001–Virous_050), with sequence lengths ranging from 6,036 to 105,603 bp and a total sequence length of 1,701,749 bp.
+
+The demo_host.tsv file contains 29 unique NCBI genome assembly accessions, with one accession per line and no header. The corresponding host genome assemblies are obtained from the NCBI Assembly Database.
+
+The demo_sample.tsv file contains 10 unique NCBI SRA run accessions, with one accession per line and no header. The corresponding metagenomic sequencing data are obtained from the NCBI Sequence Read Archive (SRA).
+
+**Note:** The host genome and sequencing run accession lists identify the datasets used in this example. They are not directly used as the --host-list and --reads-table inputs. The corresponding genome FASTA files and paired-end sequencing reads must be available locally and organized into the required input formats before analysis.
+
+### Prepare Input Files
+
+The complete PhaARG-Risk workflow requires three input files: a viral scaffold FASTA file, a host genome list, and a paired-end sequencing read table.
+
+**Viral Scaffold FASTA (--virus-fasta)**
+
+The demo_virous.fna file can be used directly as the viral scaffold FASTA input. Both standard FASTA and gzip-compressed FASTA files are supported.
+
+**Host Genome List (--host-list)**
+
+A tab-separated file specifying the host genome FASTA files. Two input formats are supported.
+
+**Option 1. A single-column file containing genome FASTA paths:**
+
+```shell
+/path/to/host_genomes/GCF_014635045.1.fna
+/path/to/host_genomes/GCF_002902365.1.fna
+/path/to/host_genomes/GCF_040739495.1.fna
+...
+```
+
+Each line contains the path to one host genome FASTA file, without a header. Genome identifiers are automatically derived from the FASTA filenames.
+
+**Option 2. A two-column TSV file containing genome identifiers and corresponding FASTA paths:**
+
+```
+GenomeID    GenomePath
+GCF_014635045.1    /path/to/host_genomes/GCF_014635045.1.fna
+GCF_002902365.1    /path/to/host_genomes/GCF_002902365.1.fna
+GCF_040739495.1    /path/to/host_genomes/GCF_040739495.1.fna
+...
+```
+
+The first column specifies genome identifiers, and the second column specifies the corresponding FASTA file paths.
+
+Both formats are supported by PhaARG-Risk. Relative paths are resolved relative to the directory containing the host genome list.
+
+**Paired-end Sequencing Read Table (--reads-table)**
+
+A tab-separated file named reads.tsv specifying the paired-end metagenomic sequencing reads for each sample. The file must contain the following three columns: SampleID, ForwardRead, and ReverseRead.
+
+Example:
+
+```shell
+SampleID    ForwardRead    ReverseRead
+SRR26937414    /path/to/reads/SRR26937414_1.fastq.gz    /path/to/reads/SRR26937414_2.fastq.gz
+SRR18654547    /path/to/reads/SRR18654547_1.fastq.gz    /path/to/reads/SRR18654547_2.fastq.gz
+SRR16308655    /path/to/reads/SRR16308655_1.fastq.gz    /path/to/reads/SRR16308655_2.fastq.gz
+...
+```
+
+Each sample must have a unique identifier and a corresponding forward and reverse read file. Ensure that the sequencing runs used provide paired-end reads. Relative read paths are resolved relative to the directory containing the read table.
+
+### Run the Complete Example Analysis
+
+After preparing the three input files and configuring the reference database, activate the main Conda environment:
+
+```shell
+# Activate the main Conda environment
+conda activate PhaARG-Risk
+
+# Run the complete example analysis
+PhaARG-Risk run \
+  --virus-fasta /path/to/PhaARG-Risk/example/demo_virous.fna \
+  --host-list /path/to/PhaARG-Risk/example/Host_Genomic_Path.tsv \
+  --reads-table /path/to/PhaARG-Risk/example/reads.tsv \
+  --database /path/to/database_root \
+  --outdir /path/to/PhaARG-Risk/example/example_results \
+  --threads 16 \
+  --task-count 4
+```
+
+Replace the example paths with the actual locations of the input files and reference database on your system. The --host-list parameter accepts either of the two supported host genome list formats described above.
+
+The --database parameter specifies the reference database root directory, while --outdir specifies the root directory for all six analytical stages.
 
 ## References
 
