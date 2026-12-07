@@ -6,7 +6,7 @@
 # @Software: PyCharm
 """Install the isolated Conda environments required by PhaARG-Risk."""
 
-import json, os, shutil, subprocess, sys
+import argparse, json, os, shutil, subprocess, sys
 from pathlib import Path
 from loguru import logger
 
@@ -105,6 +105,11 @@ def install_mobsuite(conda: str, env_dir: Path) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Install the four isolated Conda environments required by PhaARG-Risk."
+    )
+    parser.parse_args()
+
     logger.remove()
     logger.add(sys.stderr, level="INFO", format="{time:YYYY-MM-DD HH:mm:ss} {level} {message}")
     conda = shutil.which(os.environ.get("CONDA_EXE") or "conda")
