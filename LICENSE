@@ -1,4 +1,4 @@
-VirARG-Risk Non-Commercial Software License
+PhaARG-Risk Non-Commercial Software License
 Version 1.0
 
 Copyright (c) 2026 Xu Wei
@@ -10,7 +10,7 @@ All rights reserved.
 
 1. Scope
 
-This License applies only to the original VirARG-Risk software source code,
+This License applies only to the original PhaARG-Risk software source code,
 scripts, and accompanying documentation that are owned by the copyright
 holder identified above (collectively, the "Software").
 
@@ -79,12 +79,12 @@ commercial purposes.
 5. Attribution and Academic Citation
 
 When publishing research or other academic work that uses the Software, users
-are requested to acknowledge VirARG-Risk and cite the project where
+are requested to acknowledge PhaARG-Risk and cite the project where
 appropriate.
 
 The official project repository is:
 
-https://github.com/xwhld/VirARG-Risk
+https://github.com/xwhld/PhaARG-Risk
 
 A formal citation record may be added to the repository when available.
 
@@ -102,7 +102,7 @@ You are responsible for reviewing and complying with the applicable license,
 copyright, attribution, access, and use requirements for each third-party
 component or data resource. In particular, database contents and database
 indexes must be handled according to the terms of their respective providers.
-The presence of a third-party resource in a VirARG-Risk workflow or repository
+The presence of a third-party resource in a PhaARG-Risk workflow or repository
 does not change its original license or terms.
 
 7. Intellectual Property
@@ -110,7 +110,7 @@ does not change its original license or terms.
 The copyright holder retains ownership of the original Software covered by
 this License. This License does not transfer ownership of the Software.
 
-No rights are granted to use the VirARG-Risk name, logos, or other project
+No rights are granted to use the PhaARG-Risk name, logos, or other project
 marks for endorsement or promotional purposes, except to identify the
 Software and its source.
 
@@ -144,8 +144,8 @@ authorizes otherwise in writing.
 For questions about this License or requests for commercial authorization,
 please contact the copyright holder through the official project repository:
 
-https://github.com/xwhld/VirARG-Risk
+https://github.com/xwhld/PhaARG-Risk
 
 ---
 
-VirARG-Risk Non-Commercial Software License, Version 1.0
+PhaARG-Risk Non-Commercial Software License, Version 1.0
