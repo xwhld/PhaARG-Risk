@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,6 +8,8 @@ version = "0.1.0"
 description = "A bioinformatics toolkit for multidimensional risk assessment of virus-borne antibiotic resistance genes."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "LicenseRef-PhaARG-Risk-NonCommercial"
+license-files = ["LICENSE"]
 dependencies = [
     "pandas",
     "click",
@@ -27,6 +29,10 @@ Issues = "https://github.com/xwhld/PhaARG-Risk/issues"
 
 [project.scripts]
 PhaARG-Risk = "varisk.cli:main"
+PhaARG-Risk-setup-envs = "setup_envs:main"
+
+[tool.setuptools]
+py-modules = ["setup_envs"]
 
 [tool.setuptools.packages.find]
 include = ["varisk", "varisk.*"]
