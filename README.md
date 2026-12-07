@@ -479,7 +479,9 @@ MAG_003     /path/to/MAG_003.fna
 
 **Paired-end Sequencing Read Table (--reads-table)**
 
-A tab-separated file specifying the paired-end metagenomic sequencing reads for each environmental sample. The file must contain exactly three columns with the following column names，Each sample must have a unique identifier and a corresponding forward and reverse read file. Relative read paths are resolved relative to the directory containing the read table:
+A tab-separated file specifying the paired-end metagenomic sequencing reads for each environmental sample. The file must contain exactly three columns with the following column names: `SampleID`, `ForwardRead`, and `ReverseRead`. Each sample must have a unique identifier and a corresponding forward and reverse read file. Relative read paths are resolved relative to the directory containing the read table.
+
+**Raw FASTQ data quality control:** Before preparing the reads table, we recommend performing quality control on the raw FASTQ files using an appropriate FASTQ quality-control tool (e.g., [fastp](https://github.com/OpenGene/fastp)). This helps assess read quality, trim adapter sequences, and filter low-quality reads. Use the resulting quality-controlled paired-end FASTQ files as the forward and reverse reads in this table:
 
 ```
 SampleID    ForwardRead    ReverseRead
