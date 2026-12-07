@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "PhaARG-Risk"
-version = "0.1.0"
+version = "1.0.0"
 description = "A bioinformatics toolkit for multidimensional risk assessment of virus-borne antibiotic resistance genes."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
