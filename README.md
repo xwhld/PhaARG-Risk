@@ -733,6 +733,8 @@ Both formats are supported by PhaARG-Risk. Relative paths are resolved relative 
 
 A tab-separated file named reads.tsv specifying the paired-end metagenomic sequencing reads for each sample. The file must contain the following three columns: SampleID, ForwardRead, and ReverseRead.
 
+**Raw FASTQ data quality control:** Before preparing `reads.tsv`, we recommend performing quality control on the raw FASTQ files using an appropriate FASTQ quality-control tool. This helps assess read quality, trim adapter sequences, and filter low-quality reads. Use the resulting quality-controlled paired-end FASTQ files in this table.
+
 Example:
 
 ```shell
