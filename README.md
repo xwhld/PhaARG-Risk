@@ -1,6 +1,6 @@
 # PhaARG-Risk
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue) ![Python](https://img.shields.io/badge/Python-3.12-blue)  ![Platform](https://img.shields.io/badge/platform-Linux-green) ![License](https://img.shields.io/badge/license-Non--Commercial-orange)  [![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24788240-blue.svg)](https://doi.org/10.5281/zenodo.24788240)
+![Version](https://img.shields.io/badge/version-1.0.0-blue) ![Python](https://img.shields.io/badge/Python-3.12-blue)  ![Platform](https://img.shields.io/badge/platform-Linux-green) ![License](https://img.shields.io/badge/license-Non--Commercial-orange)  [![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24788240-blue.svg)](https://doi.org/10.5281/zenodo.24788240)
 
 **PhaARG-Risk** is a bioinformatics toolkit for the identification, multidimensional risk assessment, and prioritization of virus-borne antibiotic resistance genes (ARGs) in metagenomic datasets.
 
@@ -797,7 +797,7 @@ Cite the original publication(s) corresponding to the database resources include
 
 ### Bioinformatics software and libraries
 
-The following are the principal tools and libraries used in the PhaARG-Risk v0.1.0 workflow. Cite the publications for the tools used in your analysis. Software versions correspond to those specified in the repository's environment configuration and isolated software environments.
+The following are the principal tools and libraries used in the PhaARG-Risk v1.0.0 workflow. Cite the publications for the tools used in your analysis. Software versions correspond to those specified in the repository's environment configuration and isolated software environments.
 
 - Buchfink B, Reuter K, Drost HG. Sensitive protein alignments at tree-of-life scale using DIAMOND. *Nature Methods*. 2021;18:366-368. https://doi.org/10.1038/s41592-021-01101-x
 - Robertson J, Nash JHE. MOB-suite: software tools for clustering, reconstruction and typing of plasmids from draft assemblies. *Microbial Genomics*. 2018;4(8):e000206. https://doi.org/10.1099/mgen.0.000206
