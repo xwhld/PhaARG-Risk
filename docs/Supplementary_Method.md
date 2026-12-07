@@ -1,6 +1,6 @@
 # Supplementary Method 1. Multidimensional risk assessment of virus-borne antibiotic resistance genes
 
-This section provides detailed descriptions of the multidimensional risk assessment methodology implemented in PhaARG-Risk, including the definitions and calculations of individual risk indicators, composite risk scoring and classification, and abundance-weighted risk quantification at the sample and viral levels. Implementation-specific details for PhaARG-Risk v0.1.0 are also provided.
+This section provides detailed descriptions of the multidimensional risk assessment methodology implemented in PhaARG-Risk, including the definitions and calculations of individual risk indicators, composite risk scoring and classification, and abundance-weighted risk quantification at the sample and viral levels. Implementation-specific details for PhaARG-Risk v1.0.0 are also provided.
 
 ## 1. Virus-mediated ARG mobility (M)
 
@@ -22,7 +22,7 @@ M_{2i} = \frac{V_i}{CHR_i + V_i}
 \qquad \text{(2)}
 ```
 
-Here, $V_i$ denotes the number of detections of ARG subtype $i$ in viral sequences, whereas $CHR_i$ denotes its number of detections in non-plasmid-derived  bacterial chromosome-like sequences.The zero-denominator case in the v0.1.0 implementation is handled as described in Section 6.1.
+Here, $V_i$ denotes the number of detections of ARG subtype $i$ in viral sequences, whereas $CHR_i$ denotes its number of detections in non-plasmid-derived  bacterial chromosome-like sequences.The zero-denominator case in the v1.0.0 implementation is handled as described in Section 6.1.
 
 ## 2. Clinical significance (C)
 
@@ -150,13 +150,13 @@ Here, $VBS_{jk}$ denotes the abundance-weighted risk score of the $j$-th ARG-car
 
 Viral genomes are subsequently ranked in descending order of the resulting virus-level risk score to prioritize those making the greatest estimated contributions to virus-associated ARG risk in different environmental samples.
 
-## 6. Implementation-specific notes for PhaARG-Risk v0.1.0
+## 6. Implementation-specific notes for PhaARG-Risk v1.0.0
 
-The following details describe implementation-specific procedures in PhaARG-Risk v0.1.0. They clarify how selected indicators and abundance-weighted risk metrics are handled in the software and distinguish the implemented calculations from the general methodological formulations described above.
+The following details describe implementation-specific procedures in PhaARG-Risk v1.0.0. They clarify how selected indicators and abundance-weighted risk metrics are handled in the software and distinguish the implemented calculations from the general methodological formulations described above.
 
 ### 6.1. M2 special case
 
-Let $V_i$ denote the number of detections of ARG subtype $i$ in viral sequences, and let $CHR_i$ denote its number of detections in retained non-plasmid, chromosome-like host scaffolds. In the v0.1.0 implementation, M2 is calculated as:
+Let $V_i$ denote the number of detections of ARG subtype $i$ in viral sequences, and let $CHR_i$ denote its number of detections in retained non-plasmid, chromosome-like host scaffolds. In the v1.0.0 implementation, M2 is calculated as:
 
 ```math
 M_{2i} =
@@ -175,7 +175,7 @@ H1 and H2 are calculated from the supplied host MAGs carrying the corresponding 
 
 ### 6.3. Sample-level risk calculation
 
-In the v0.1.0 implementation, the risk contribution of each viral ARG-encoding gene is calculated from its TPM-normalized abundance and the sum of the composite risk scores associated with its retained ARG annotations. The sample-level risk burden is therefore calculated as:
+In the v1.0.0 implementation, the risk contribution of each viral ARG-encoding gene is calculated from its TPM-normalized abundance and the sum of the composite risk scores associated with its retained ARG annotations. The sample-level risk burden is therefore calculated as:
 
 ```math
 SRB_k =
