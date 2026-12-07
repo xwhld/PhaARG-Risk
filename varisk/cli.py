@@ -32,7 +32,7 @@ def _get_version() -> str:
     try:
         return version(PACKAGE_NAME)
     except PackageNotFoundError:
-        return "0.1.0"
+        return "1.0.0"
 
 
 class OrderedGroup(click.Group):
