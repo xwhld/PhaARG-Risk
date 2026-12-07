@@ -1,6 +1,6 @@
 # PhaARG-Risk
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue) ![Python](https://img.shields.io/badge/Python-3.12-blue)  ![Platform](https://img.shields.io/badge/platform-Linux-green) ![License](https://img.shields.io/badge/license-Non--Commercial-orange)  [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24788240.svg)](https://doi.org/10.5281/zenodo.24788240)
+![Version](https://img.shields.io/badge/version-0.1.0-blue) ![Python](https://img.shields.io/badge/Python-3.12-blue)  ![Platform](https://img.shields.io/badge/platform-Linux-green) ![License](https://img.shields.io/badge/license-Non--Commercial-orange)  [![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24788240-blue.svg)](https://doi.org/10.5281/zenodo.24788240)
 
 **PhaARG-Risk** is a bioinformatics toolkit for the identification, multidimensional risk assessment, and prioritization of virus-borne antibiotic resistance genes (ARGs) in metagenomic datasets.
 
