@@ -1,10 +1,10 @@
-# Supplementary Method 1. Multidimensional risk assessment of virus-borne antibiotic resistance genes
+# Supplementary Method 1. Multidimensional risk assessment of phage-borne antibiotic resistance genes
 
-This section provides detailed descriptions of the multidimensional risk assessment methodology implemented in PhaARG-Risk, including the definitions and calculations of individual risk indicators, composite risk scoring and classification, and abundance-weighted risk quantification at the sample and viral levels. Implementation-specific details for PhaARG-Risk v1.0.0 are also provided.
+This section provides detailed descriptions of the multidimensional risk assessment methodology implemented in PhaARG-Risk, including the definitions and calculations of individual risk indicators, composite risk scoring and classification, and abundance-weighted risk quantification at the sample and phage levels. Implementation-specific details for PhaARG-Risk v1.0.0 are also provided.
 
-## 1. Virus-mediated ARG mobility (M)
+## 1. Phage-mediated ARG mobility (M)
 
-For each ARG type–subtype combination, we followed previously described approaches [2,3] to identify non-overlapping ARG–viral hallmark gene pairs located within 5 kb upstream or downstream of an ARG on the corresponding scaffold. Pairing was based on the annotated positions of ARGs, viral hallmark genes, and genes associated with non-phage mobile genetic elements (MGEs). If the nearest non-phage MGE-associated gene was closer to an ARG than the nearest viral hallmark gene, all pairs involving that ARG were excluded.
+For each ARG type–subtype combination, we followed previously described approaches [2,3] to identify non-overlapping ARG–phage hallmark gene pairs located within 5 kb upstream or downstream of an ARG on the corresponding scaffold. Pairing was based on the annotated positions of ARGs, phage hallmark genes, and genes associated with non-phage mobile genetic elements (MGEs). If the nearest non-phage MGE-associated gene was closer to an ARG than the nearest phage hallmark gene, all pairs involving that ARG were excluded.
 
 The number of valid pairs for each type–subtype combination was then normalized by the maximum number of non-overlapping pairs observed across all combinations before MGE-based exclusion:
 
@@ -15,14 +15,14 @@ M_{1i} = \frac{\alpha_i}{\alpha_{\max}}
 
 Here, $\alpha_i$ is the number of valid ARG–hallmark gene pairs remaining for ARG subtype $i$ after exclusion of non-phage MGE-associated pairs, and $\alpha_{\max}$ is the maximum pre-exclusion number of non-overlapping pairs across all ARG type–subtype combinations.
 
-A second indicator, M2, describes the relative occurrence of each ARG subtype in viral sequences:
+A second indicator, M2, describes the relative occurrence of each ARG subtype in phage sequences:
 
 ```math
 M_{2i} = \frac{V_i}{CHR_i + V_i}
 \qquad \text{(2)}
 ```
 
-Here, $V_i$ denotes the number of detections of ARG subtype $i$ in viral sequences, whereas $CHR_i$ denotes its number of detections in non-plasmid-derived  bacterial chromosome-like sequences.The zero-denominator case in the v1.0.0 implementation is handled as described in Section 6.1.
+Here, $V_i$ denotes the number of detections of ARG subtype $i$ in phage sequences, whereas $CHR_i$ denotes its number of detections in non-plasmid-derived  bacterial chromosome-like sequences.The zero-denominator case in the v1.0.0 implementation is handled as described in Section 6.1.
 
 ## 2. Clinical significance (C)
 
@@ -43,9 +43,9 @@ Here, $n$ is the number of antimicrobial classes associated with ARG subtype $i$
 
 ## 3. Host pathogenic relevance (H)
 
-H is assessed using the phylogenetic relatedness of predicted viral hosts to high-risk pathogens (H1) and the diversity of virulence factors in those hosts (H2).
+H is assessed using the phylogenetic relatedness of predicted phage hosts to high-risk pathogens (H1) and the diversity of virulence factors in those hosts (H2).
 
-For H1, a reference set of 46 pathogenic bacterial strains was assembled from the high-risk pathogen genomes reported by Li et al. [1] and additional pathogen genomes curated in this study (Supplementary Data 21). A phylogenetic tree comprising predicted viral-host metagenome-assembled genomes (MAGs) and the reference pathogens was inferred using 120 bacterial single-copy marker genes (bac120) [5].
+For H1, a reference set of 46 pathogenic bacterial strains was assembled from the high-risk pathogen genomes reported by Li et al. [1] and additional pathogen genomes curated in this study (Supplementary Data 21). A phylogenetic tree comprising predicted phage-host metagenome-assembled genomes (MAGs) and the reference pathogens was inferred using 120 bacterial single-copy marker genes (bac120) [5].
 
 Phylogenetic distances between host MAGs and reference pathogens were calculated and weighted using global mortality-burden estimates for bacterial pathogens [6]:
 
@@ -83,7 +83,7 @@ H_{1i} = \frac{1}{m}\sum_{j=1}^{m}G_{ij}
 
 Here, $H_{1i}$ is the host phylogenetic pathogenic-relevance score of ARG subtype $i$, $G_{ij}$ is the normalized composite index for its $j$-th associated host genome, and $m$ is the number of associated host genomes.
 
-H2 describes the diversity of virulence factors detected in predicted viral hosts. Annotations obtained from the Virulence Factor Database (VFDB) were mapped to genomic coordinates in host MAGs [7], and the number of distinct VFDB identifiers (VFIDs) was counted for each host. Based on ARG subtype–host associations, distinct virulence factors detected among the hosts associated with each ARG subtype were compiled. These counts were normalized by the maximum across all evaluated ARG subtypes:
+H2 describes the diversity of virulence factors detected in predicted phage hosts. Annotations obtained from the Virulence Factor Database (VFDB) were mapped to genomic coordinates in host MAGs [7], and the number of distinct VFDB identifiers (VFIDs) was counted for each host. Based on ARG subtype–host associations, distinct virulence factors detected among the hosts associated with each ARG subtype were compiled. These counts were normalized by the maximum across all evaluated ARG subtypes:
 
 ```math
 H_{2i} = \frac{\beta_i}{\beta_{\max}}
@@ -128,9 +128,9 @@ ARG type–subtype combinations with positive composite risk scores were assigne
 | R2 | Intermediate priority | $0.2 \leq RS_i < 1$ |
 | R3 | Low priority | $0 < RS_i < 0.2$ |
 
-## 5. Risk quantification at the sample and viral levels
+## 5. Risk quantification at the sample and phage levels
 
-To quantify the aggregate risk burden associated with virus-borne ARGs across environmental samples, the composite risk score of each ARG subtype was weighted by its corresponding TPM-normalized abundance in each sample. The sample-level risk burden (SRB) was calculated as follows:
+To quantify the aggregate risk burden associated with phage-borne ARGs across environmental samples, the composite risk score of each ARG subtype was weighted by its corresponding TPM-normalized abundance in each sample. The sample-level risk burden (SRB) was calculated as follows:
 
 ```math
 SRB_k = \sum_{i=1}^{N} A_{ik} \times RS_i
@@ -139,16 +139,16 @@ SRB_k = \sum_{i=1}^{N} A_{ik} \times RS_i
 
 Here, $SRB_k$ represents the composite risk burden of the $k$-th environmental sample; $A_{ik}$ denotes the TPM-normalized abundance of the $i$-th ARG subtype in sample $k$; $RS_i$ represents its composite risk score; and $N$ is the total number of ARG subtypes included in the assessment.
 
-To identify individual viral genomes contributing most substantially to the estimated risk burden, the composite risk scores of all ARG subtypes carried by each viral genome were summed and weighted by the corresponding TPM-normalized viral abundance in each sample. The resulting abundance-weighted virus-level risk score was defined as:
+To identify individual phage genomes contributing most substantially to the estimated risk burden, the composite risk scores of all ARG subtypes carried by each phage genome were summed and weighted by the corresponding TPM-normalized phage abundance in each sample. The resulting abundance-weighted phage-level risk score was defined as:
 
 ```math
 VBS_{jk} = A_{jk} \times \sum_{i \in I_j} RS_i
 \qquad \text{(14)}
 ```
 
-Here, $VBS_{jk}$ denotes the abundance-weighted risk score of the $j$-th ARG-carrying virus in sample $k$; $A_{jk}$ represents the TPM-normalized abundance of that viral genome in the corresponding sample; $I_j$ denotes the set of ARG subtypes carried by virus $j$; and $RS_i$ represents the composite risk score of the corresponding ARG subtype.
+Here, $VBS_{jk}$ denotes the abundance-weighted risk score of the $j$-th ARG-carrying phage in sample $k$; $A_{jk}$ represents the TPM-normalized abundance of that phage genome in the corresponding sample; $I_j$ denotes the set of ARG subtypes carried by phage $j$; and $RS_i$ represents the composite risk score of the corresponding ARG subtype.
 
-Viral genomes are subsequently ranked in descending order of the resulting virus-level risk score to prioritize those making the greatest estimated contributions to virus-associated ARG risk in different environmental samples.
+Phage genomes are subsequently ranked in descending order of the resulting phage-level risk score to prioritize those making the greatest estimated contributions to phage-associated ARG risk in different environmental samples.
 
 ## 6. Implementation-specific notes for PhaARG-Risk v1.0.0
 
@@ -156,7 +156,7 @@ The following details describe implementation-specific procedures in PhaARG-Risk
 
 ### 6.1. M2 special case
 
-Let $V_i$ denote the number of detections of ARG subtype $i$ in viral sequences, and let $CHR_i$ denote its number of detections in retained non-plasmid, chromosome-like host scaffolds. In the v1.0.0 implementation, M2 is calculated as:
+Let $V_i$ denote the number of detections of ARG subtype $i$ in phage sequences, and let $CHR_i$ denote its number of detections in retained non-plasmid, chromosome-like host scaffolds. In the v1.0.0 implementation, M2 is calculated as:
 
 ```math
 M_{2i} =
@@ -167,15 +167,15 @@ M_{2i} =
 \qquad \text{(I1)}
 ```
 
-Here, $V_i$ denotes the number of detections of ARG subtype $i$ in viral sequences, whereas $CHR_i$ denotes its number of detections in retained non-plasmid-derived, bacterial chromosome-like host sequences. When the ARG subtype is detected exclusively in viral sequences, M2 is assigned a value of 1. When it is absent from both sequence categories, M2 is assigned a value of zero by convention.
+Here, $V_i$ denotes the number of detections of ARG subtype $i$ in phage sequences, whereas $CHR_i$ denotes its number of detections in retained non-plasmid-derived, bacterial chromosome-like host sequences. When the ARG subtype is detected exclusively in phage sequences, M2 is assigned a value of 1. When it is absent from both sequence categories, M2 is assigned a value of zero by convention.
 
 ### 6.2. Host pathogenic relevance
 
-H1 and H2 are calculated from the supplied host MAGs carrying the corresponding ARG type–subtype combination. The current scoring implementation does not use explicit virus–host pair assignments for these H-score calculations.
+H1 and H2 are calculated from the supplied host MAGs carrying the corresponding ARG type–subtype combination. The current scoring implementation does not use explicit phage–host pair assignments for these H-score calculations.
 
 ### 6.3. Sample-level risk calculation
 
-In the v1.0.0 implementation, the risk contribution of each viral ARG-encoding gene is calculated from its TPM-normalized abundance and the sum of the composite risk scores associated with its retained ARG annotations. The sample-level risk burden is therefore calculated as:
+In the v1.0.0 implementation, the risk contribution of each phage ARG-encoding gene is calculated from its TPM-normalized abundance and the sum of the composite risk scores associated with its retained ARG annotations. The sample-level risk burden is therefore calculated as:
 
 ```math
 SRB_k =
@@ -187,11 +187,11 @@ TPM_{gk}
 \qquad \text{(I2)}
 ```
 
-Here, $G_{\mathrm{ARG}}$ is the set of viral ARG-encoding genes with at least one valid retained risk annotation; $TPM_{gk}$ is the TPM-normalized abundance of gene $g$ in sample $k$; $A_g$ is the set of retained ARG type–subtype annotations assigned to gene $g$; and $RS_{s(a)}$ is the composite risk score of the subtype associated with annotation $a$. When a gene has multiple retained ARG annotations, their subtype-specific risk scores are summed before multiplication by the gene TPM.
+Here, $G_{\mathrm{ARG}}$ is the set of phage ARG-encoding genes with at least one valid retained risk annotation; $TPM_{gk}$ is the TPM-normalized abundance of gene $g$ in sample $k$; $A_g$ is the set of retained ARG type–subtype annotations assigned to gene $g$; and $RS_{s(a)}$ is the composite risk score of the subtype associated with annotation $a$. When a gene has multiple retained ARG annotations, their subtype-specific risk scores are summed before multiplication by the gene TPM.
 
-### 6.4. Viral scaffold-level risk calculation
+### 6.4. Phage scaffold-level risk calculation
 
-For viral scaffold $j$, the implementation sums its TPM-normalized abundance across all analyzed samples and weights this cumulative abundance by the sum of the risk scores for its retained gene-level ARG annotations:
+For phage scaffold $j$, the implementation sums its TPM-normalized abundance across all analyzed samples and weights this cumulative abundance by the sum of the risk scores for its retained gene-level ARG annotations:
 
 ```math
 VRS_j =
@@ -203,9 +203,9 @@ VRS_j =
 \qquad \text{(I3)}
 ```
 
-Here, $A_{jk}$ is the TPM-normalized abundance of viral scaffold $j$ in sample $k$; $K$ is the number of analyzed samples; $G_j$ is the set of retained viral ARG-encoding genes on scaffold $j$; and $A_g$ is the set of retained ARG annotations assigned to gene $g$.
+Here, $A_{jk}$ is the TPM-normalized abundance of phage scaffold $j$ in sample $k$; $K$ is the number of analyzed samples; $G_j$ is the set of retained phage ARG-encoding genes on scaffold $j$; and $A_g$ is the set of retained ARG annotations assigned to gene $g$.
 
-Each retained gene-level annotation contributes to the scaffold-level risk sum. Viral scaffolds are ranked by descending $VRS_j$.
+Each retained gene-level annotation contributes to the scaffold-level risk sum. Phage scaffolds are ranked by descending $VRS_j$.
 
 ### 6.5. Interpretation
 
