@@ -45,7 +45,7 @@ Each dimension comprises two indicators, as summarized below:
 
 Following composite risk scoring and classification, TPM-normalized ARG and viral scaffold abundances are incorporated to quantify risk burdens at the environmental-sample and viral scaffold levels. For each viral scaffold, the software sums its TPM across analyzed samples and multiplies that total by the sum of risk scores for its retained gene-level ARG annotations.
 
-The current implementation calculates M2 as `V / (V + CHR)` when `V + CHR > 0` and assigns zero when the total is zero. An ARG subtype detected exclusively in viral sequences therefore receives M2 = 1. Section 6.1 of Supplementary Method 1 documents the rule used in the manuscript, which assigns M2 = 0 when `CHR = 0`.
+The current implementation calculates M2 as `V / (V + CHR)` when `V + CHR > 0` and assigns zero when the total is zero. An ARG subtype detected exclusively in viral sequences therefore receives M2 = 1. For example, 5 detections in viral sequences and 0 in chromosome-like host sequences give `5 / (5 + 0) = 1`. See Section 6.1 of Supplementary Method 1.
 
 **Interpretation:** The scores represent potential risk and relative prioritization rather than experimentally measured transfer rates, infectivity, or disease probabilities. Dataset-dependent normalization should be considered when comparing scores from independent analyses.
 
