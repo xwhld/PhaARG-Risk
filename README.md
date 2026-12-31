@@ -21,7 +21,7 @@ Given viral scaffolds, predicted bacterial host metagenome-assembled genomes (MA
 
 ### Risk identification and evaluation
 
-​	To systematically evaluate the potential risks posed by virus-borne antibiotic resistance genes (ARGs), we adapted the multidimensional risk assessment framework proposed by Li et al. [1] to incorporate viral genomic features and virus–host associations. The framework comprises three dimensions: virus-mediated ARG mobility (M), clinical significance (C), and host pathogenic relevance (H). M reflects the potential for ARG dissemination or transfer via viral vectors within microbial communities; C captures the clinical importance and use of the antimicrobial classes associated with each ARG; and H evaluates the phylogenetic proximity of predicted viral hosts to high-risk bacterial pathogens and their potential pathogenic relevance. These three dimensions are integrated to evaluate and prioritize ARG type–subtype combinations according to their potential risk.
+To systematically evaluate the potential risks posed by virus-borne antibiotic resistance genes (ARGs), we adapted the multidimensional risk assessment framework proposed by [Li et al. (2025)](https://doi.org/10.1126/sciadv.adt8073) to incorporate viral genomic features and virus–host associations. The framework comprises three dimensions: virus-mediated ARG mobility (M), clinical significance (C), and host pathogenic relevance (H). M reflects the potential for ARG dissemination or transfer via viral vectors within microbial communities; C captures the clinical importance and use of the antimicrobial classes associated with each ARG; and H evaluates the phylogenetic proximity of predicted viral hosts to high-risk bacterial pathogens and their potential pathogenic relevance. These three dimensions are integrated to evaluate and prioritize ARG type–subtype combinations according to their potential risk. The software calculates H1 and H2 from supplied host MAGs carrying the corresponding ARG type–subtype combination, without requiring explicit virus–host pair assignments.
 
 Each dimension comprises two indicators, as summarized below:
 
@@ -43,7 +43,9 @@ Each dimension comprises two indicators, as summarized below:
   <em>Figure 1. Multilevel risk assessment framework for virus-mediated ARGs.</em>
 </p>
 
-Following composite risk scoring and classification, TPM-normalized ARG and viral scaffold abundances are incorporated to quantify risk burdens at the environmental-sample and viral scaffold levels. For the zero-denominator case in the M2 calculation, M2 is assigned a value of 0, as described in Section 6.1 of Supplementary Method 1.
+Following composite risk scoring and classification, TPM-normalized ARG and viral scaffold abundances are incorporated to quantify risk burdens at the environmental-sample and viral scaffold levels. For each viral scaffold, the software sums its TPM across analyzed samples and multiplies that total by the sum of risk scores for its retained gene-level ARG annotations.
+
+The current implementation calculates M2 as `V / (V + CHR)` when `V + CHR > 0` and assigns zero when the total is zero. An ARG subtype detected exclusively in viral sequences therefore receives M2 = 1. Section 6.1 of Supplementary Method 1 documents the rule used in the manuscript, which assigns M2 = 0 when `CHR = 0`.
 
 **Interpretation:** The scores represent potential risk and relative prioritization rather than experimentally measured transfer rates, infectivity, or disease probabilities. Dataset-dependent normalization should be considered when comparing scores from independent analyses.
 
@@ -425,7 +427,7 @@ PhaARG-Risk provides a unified command-line interface (CLI) for executing the co
 
 ### **Run the Complete Workflow**
 
-The complete analytical workflow can be executed using the run command, which coordinates all six analytical modules from sequence preparation to risk assessment and report generation.
+The complete analytical workflow can be executed using the `run` command. Set `DATABASE_ROOT` to your configured reference database directory before running the examples below.
 
 ```bash
 # activate the main Conda environment
@@ -435,7 +437,7 @@ PhaARG-Risk run \
   --virus-fasta /path/to/viral_scaffolds.fasta \
   --host-list /path/to/host_genomes.tsv \
   --reads-table /path/to/reads.tsv \
-  --database /data/PhaARG-Risk/database_root \
+  --database "$DATABASE_ROOT" \
   --outdir /data/PhaARG-Risk/results \
   --threads 16 \
   --task-count 4
@@ -447,7 +449,7 @@ The complete PhaARG-Risk workflow requires three input files: a viral scaffold F
 
 **Viral Scaffold FASTA (--virus-fasta)**
 
-A nucleotide FASTA file containing the viral scaffolds to be analyzed，Both standard FASTA and gzip-compressed FASTA files are supported.
+A nucleotide FASTA file containing the viral scaffolds to be analyzed. Both standard FASTA and gzip-compressed FASTA files are supported.
 
 ```
 >Viral_scaffold_1
@@ -458,7 +460,7 @@ ATGCGTACGTAGCTAGCTAG...
 
 **Host Genome List (--host-list)**
 
-A tab-separated file specifying the host MAG genome FASTA files. Two input formats are supported，Relative paths are resolved relative to the directory containing the host genome list:
+A tab-separated file specifying the host MAG genome FASTA files. Two input formats are supported. Separate columns with tabs in the two-column format. Relative paths are resolved relative to the directory containing the host genome list:
 
 **Option 1. A single-column file containing genome FASTA paths:**
 
@@ -471,23 +473,23 @@ A tab-separated file specifying the host MAG genome FASTA files. Two input forma
 **Option 2. A two-column TSV file containing genome identifiers and corresponding FASTA paths:**
 
 ```
-GenomeID    GenomePath
-MAG_001     /path/to/MAG_001.fna
-MAG_002     /path/to/MAG_002.fna
-MAG_003     /path/to/MAG_003.fna
+GenomeID	GenomePath
+MAG_001	/path/to/MAG_001.fna
+MAG_002	/path/to/MAG_002.fna
+MAG_003	/path/to/MAG_003.fna
 ```
 
 **Paired-end Sequencing Read Table (--reads-table)**
 
-A tab-separated file specifying the paired-end metagenomic sequencing reads for each environmental sample. The file must contain exactly three columns with the following column names: `SampleID`, `ForwardRead`, and `ReverseRead`. Each sample must have a unique identifier and a corresponding forward and reverse read file. Relative read paths are resolved relative to the directory containing the read table.
+A tab-separated file specifying the paired-end metagenomic sequencing reads for each environmental sample. Separate columns with tabs. The file must contain exactly three columns with the following column names: `SampleID`, `ForwardRead`, and `ReverseRead`. Each sample must have a unique identifier and a corresponding forward and reverse read file. Relative read paths are resolved relative to the directory containing the read table.
 
 **Raw FASTQ data quality control:** Before preparing the reads table, we recommend performing quality control on the raw FASTQ files using an appropriate FASTQ quality-control tool. This helps assess read quality, trim adapter sequences, and filter low-quality reads. Use the resulting quality-controlled paired-end FASTQ files as the forward and reverse reads in this table:
 
 ```
-SampleID    ForwardRead    ReverseRead
-Sample_1    /path/to/Sample_1_R1.fastq.gz    /path/to/Sample_1_R2.fastq.gz
-Sample_2    /path/to/Sample_2_R1.fastq.gz    /path/to/Sample_2_R2.fastq.gz
-Sample_3    /path/to/Sample_3_R1.fastq.gz    /path/to/Sample_3_R2.fastq.gz
+SampleID	ForwardRead	ReverseRead
+Sample_1	/path/to/Sample_1_R1.fastq.gz	/path/to/Sample_1_R2.fastq.gz
+Sample_2	/path/to/Sample_2_R1.fastq.gz	/path/to/Sample_2_R2.fastq.gz
+Sample_3	/path/to/Sample_3_R1.fastq.gz	/path/to/Sample_3_R2.fastq.gz
 ```
 
 ### Command-line Parameters
@@ -596,7 +598,7 @@ PhaARG-Risk prepare \
 # Host genome characterization
 PhaARG-Risk characterize \
   --input-dir /data/PhaARG-Risk/results/01.prepare \
-  --database /data/PhaARG-Risk/database_root \
+  --database "$DATABASE_ROOT" \
   --outdir /data/PhaARG-Risk/results/02.characterize \
   --threads 16 \
   --task-count 4
@@ -604,7 +606,7 @@ PhaARG-Risk characterize \
 # Functional annotation
 PhaARG-Risk annotate \
   --input-dir /data/PhaARG-Risk/results/01.prepare \
-  --database /data/PhaARG-Risk/database_root \
+  --database "$DATABASE_ROOT" \
   --outdir /data/PhaARG-Risk/results/03.annotate \
   --threads 16
 
@@ -619,7 +621,7 @@ PhaARG-Risk abundance \
 # Risk assessment
 PhaARG-Risk risk \
   --input-dir /data/PhaARG-Risk/results \
-  --database /data/PhaARG-Risk/database_root \
+  --database "$DATABASE_ROOT" \
   --outdir /data/PhaARG-Risk/results/05.risk
 
 # Result integration and reporting
@@ -702,7 +704,7 @@ The demo_virous.fna file can be used directly as the viral scaffold FASTA input.
 
 **Host Genome List (--host-list)**
 
-A tab-separated file specifying the host genome FASTA files. Two input formats are supported.
+A tab-separated file specifying the host genome FASTA files. Two input formats are supported. Separate columns with tabs in the two-column format.
 
 **Option 1. A single-column file containing genome FASTA paths:**
 
@@ -718,10 +720,10 @@ Each line contains the path to one host genome FASTA file, without a header. Gen
 **Option 2. A two-column TSV file containing genome identifiers and corresponding FASTA paths:**
 
 ```
-GenomeID    GenomePath
-GCF_014635045.1    /path/to/host_genomes/GCF_014635045.1.fna
-GCF_002902365.1    /path/to/host_genomes/GCF_002902365.1.fna
-GCF_040739495.1    /path/to/host_genomes/GCF_040739495.1.fna
+GenomeID	GenomePath
+GCF_014635045.1	/path/to/host_genomes/GCF_014635045.1.fna
+GCF_002902365.1	/path/to/host_genomes/GCF_002902365.1.fna
+GCF_040739495.1	/path/to/host_genomes/GCF_040739495.1.fna
 ...
 ```
 
@@ -731,17 +733,17 @@ Both formats are supported by PhaARG-Risk. Relative paths are resolved relative 
 
 **Paired-end Sequencing Read Table (--reads-table)**
 
-A tab-separated file named reads.tsv specifying the paired-end metagenomic sequencing reads for each sample. The file must contain the following three columns: SampleID, ForwardRead, and ReverseRead.
+A tab-separated file named reads.tsv specifying the paired-end metagenomic sequencing reads for each sample. Separate columns with tabs. The file must contain the following three columns: SampleID, ForwardRead, and ReverseRead.
 
 **Raw FASTQ data quality control:** Before preparing `reads.tsv`, we recommend performing quality control on the raw FASTQ files using an appropriate FASTQ quality-control tool. This helps assess read quality, trim adapter sequences, and filter low-quality reads. Use the resulting quality-controlled paired-end FASTQ files in this table.
 
 Example:
 
 ```shell
-SampleID    ForwardRead    ReverseRead
-SRR26937414    /path/to/reads/SRR26937414_1.fastq.gz    /path/to/reads/SRR26937414_2.fastq.gz
-SRR18654547    /path/to/reads/SRR18654547_1.fastq.gz    /path/to/reads/SRR18654547_2.fastq.gz
-SRR16308655    /path/to/reads/SRR16308655_1.fastq.gz    /path/to/reads/SRR16308655_2.fastq.gz
+SampleID	ForwardRead	ReverseRead
+SRR26937414	/path/to/reads/SRR26937414_1.fastq.gz	/path/to/reads/SRR26937414_2.fastq.gz
+SRR18654547	/path/to/reads/SRR18654547_1.fastq.gz	/path/to/reads/SRR18654547_2.fastq.gz
+SRR16308655	/path/to/reads/SRR16308655_1.fastq.gz	/path/to/reads/SRR16308655_2.fastq.gz
 ...
 ```
 
@@ -760,7 +762,7 @@ PhaARG-Risk run \
   --virus-fasta /path/to/PhaARG-Risk/example/demo_virous.fna \
   --host-list /path/to/PhaARG-Risk/example/Host_Genomic_Path.tsv \
   --reads-table /path/to/PhaARG-Risk/example/reads.tsv \
-  --database /path/to/database_root \
+  --database "$DATABASE_ROOT" \
   --outdir /path/to/PhaARG-Risk/example/example_results \
   --threads 16 \
   --task-count 4
