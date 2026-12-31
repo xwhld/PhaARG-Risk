@@ -22,7 +22,7 @@ M_{2i} = \frac{V_i}{CHR_i + V_i}
 \qquad \text{(2)}
 ```
 
-Here, $V_i$ denotes the number of detections of ARG subtype $i$ in phage sequences, whereas $CHR_i$ denotes its number of detections in non-plasmid-derived  bacterial chromosome-like sequences.The zero-denominator case in the v1.0.0 implementation is handled as described in Section 6.1.
+Here, $V_i$ denotes the number of detections of ARG subtype $i$ in phage sequences, whereas $CHR_i$ denotes its number of detections in non-plasmid-derived bacterial chromosome-like sequences. The v1.0.0 implementation applies the additional condition described in Section 6.1.
 
 ## 2. Clinical significance (C)
 
@@ -161,13 +161,13 @@ Let $V_i$ denote the number of detections of ARG subtype $i$ in phage sequences,
 ```math
 M_{2i} =
 \begin{cases}
-\dfrac{V_i}{V_i + CHR_i}, & V_i + CHR_i > 0, \\
-0, & V_i + CHR_i = 0.
+\dfrac{V_i}{V_i + CHR_i}, & CHR_i > 0, \\
+0, & CHR_i = 0.
 \end{cases}
 \qquad \text{(I1)}
 ```
 
-Here, $V_i$ denotes the number of detections of ARG subtype $i$ in phage sequences, whereas $CHR_i$ denotes its number of detections in retained non-plasmid-derived, bacterial chromosome-like host sequences. When the ARG subtype is detected exclusively in phage sequences, M2 is assigned a value of 1. When it is absent from both sequence categories, M2 is assigned a value of zero by convention.
+Here, $V_i$ denotes the number of detections of ARG subtype $i$ in phage sequences, whereas $CHR_i$ denotes its number of detections in retained non-plasmid-derived, bacterial chromosome-like host sequences. When there are no detections in retained non-plasmid, chromosome-like host scaffolds, M2 is assigned zero, including when the ARG subtype is detected exclusively in phage sequences.
 
 ### 6.2. Host pathogenic relevance
 
